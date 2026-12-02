@@ -192,12 +192,17 @@ const cn=()=>{const c=$("#cn");if(c)c.textContent=cart.length};cn();
 const cb=$("#cb");if(cb)cb.onclick=()=>{location.href="index.html#cart"};
 /* ---- SEO: per-product canonical + Product structured data, built from the SAME data the page shows (so price can never disagree) ---- */
 const SITE="https://booleean.shop";let seoN=0;
+function mrp(p){const b={"@type":"MerchantReturnPolicy","applicableCountry":"IN","url":SITE+"/refund-policy.html"};
+if(p.t==="Physical")return Object.assign(b,{"returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":3,"returnFees":"https://schema.org/ReturnShippingFees"});
+return Object.assign(b,{"returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted"})}
+function sdt(p){const ph=p.t==="Physical";
+return{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":ph?CONFIG.SHIPPING:0,"currency":"INR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"IN"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":ph?0:1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":ph?5:0,"maxValue":ph?7:0,"unitCode":"DAY"}}}}
 function seo(p){const my=++seoN,url=SITE+"/"+purl(p.id);
 let cn=document.getElementById("canon");if(!cn){cn=document.createElement("link");cn.id="canon";cn.rel="canonical";document.head.appendChild(cn)}cn.href=url;
 const old=document.getElementById("ld-product");if(old)old.remove();
 if(p.cs||p.off)return;/* coming-soon or switched-off items get no purchase markup */
 const write=img=>{if(my!==seoN)return;let el=document.getElementById("ld-product");if(!el){el=document.createElement("script");el.type="application/ld+json";el.id="ld-product";document.head.appendChild(el)}
-el.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Product","name":p.n,"description":p.d,"sku":p.id,"url":url,"image":img,"brand":{"@type":"Brand","name":"BOOLEEAN"},"offers":{"@type":"Offer","url":url,"priceCurrency":"INR","price":String(p.pr),"availability":"https://schema.org/InStock","seller":{"@type":"Organization","name":"BOOLEEAN"}}})};
+el.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Product","name":p.n,"description":p.d,"sku":p.id,"url":url,"image":img,"brand":{"@type":"Brand","name":"BOOLEEAN"},"offers":{"@type":"Offer","url":url,"priceCurrency":"INR","price":String(p.pr),"availability":"https://schema.org/InStock","seller":{"@type":"Organization","name":"BOOLEEAN"},"hasMerchantReturnPolicy":mrp(p),"shippingDetails":sdt(p)}})};
 write(SITE+"/og-image.png");
 if(IMG[p.id]){const src=SITE+"/img/"+IMG[p.id]+"-1.jpg",im=new Image();im.onload=()=>write(src);im.src=src}}
 function build(){const id0=window.PID||new URLSearchParams(location.search).get("id"),id=OLD[id0]||id0,p=P.find(x=>x.id==id);
