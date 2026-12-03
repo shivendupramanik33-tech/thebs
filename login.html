@@ -56,7 +56,7 @@ label{font-weight:500;font-size:14px;color:var(--mut)}input{width:100%;font:inhe
 <div class="or"><span>OR</span></div>
 <p class="tabs"><button id="t1" class="on" type="button">Sign in</button><button id="t2" type="button">Create account</button></p>
 <form id="fm"><label for="e">Email</label><input id="e" type="email" required autocomplete="email" placeholder="you@somewhere.com"><label for="p">Password</label><input id="p" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters. Not “rock123”.">
-<button class="btn" id="go">SIGN IN</button><button class="btn" id="fp" type="button">FORGOT PASSWORD</button></form>
+<div id="cf" style="margin:12px 0;min-height:65px"></div><button class="btn" id="go">SIGN IN</button><button class="btn" id="fp" type="button">FORGOT PASSWORD</button></form>
 <p class="fine">By continuing, you agree to our <a href="terms.html">Terms</a> (funnier than most) and <a href="privacy-policy.html">Privacy Policy</a>.</p></div></div>
 <div id="me" hidden><div class="hero"><span class="kick">YOUR ACCOUNT</span><h1 id="hi">Hey there.</h1><p>Signed in as <b id="em"></b></p></div>
 <h2 class="sec">Your orders</h2><div id="ol"></div>
@@ -67,18 +67,24 @@ label{font-weight:500;font-size:14px;color:var(--mut)}input{width:100%;font:inhe
 <p style="margin-top:22px;text-align:center" id="bk"><a class="btn" style="background:transparent;color:var(--y)" href="index.html">← BACK TO THE STORE (the rock misses you)</a></p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.3/dist/umd/supabase.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
 const CONFIG={SUPABASE_URL:"https://ttaqayskweukbkvxoqds.supabase.co",SUPABASE_ANON_KEY:"sb_publishable_UEfCsepDNdjpgx5TDd-9ew_soricS9Y" /* anon key only. Never the service_role key. */};
 const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),msg=t=>{$("#m").hidden=false;$("#m").textContent=t};
 const rs=p=>"₹"+((p||0)/100).toLocaleString("en-IN",{maximumFractionDigits:2}),dt=d=>new Date(d).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
 const sb=(CONFIG.SUPABASE_ANON_KEY&&window.supabase)?supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY):null;let up=false;
+const TS_SITEKEY="0x4AAAAAAGdKVLotDBaoavIU";let tsId=null,tsTok="";
+function tsInit(){if(!window.turnstile||tsId!==null||!$("#cf"))return;tsId=turnstile.render("#cf",{sitekey:TS_SITEKEY,theme:"auto",callback:t=>{tsTok=t},"expired-callback":()=>{tsTok=""},"error-callback":()=>{tsTok=""}})}
+function tsReset(){tsTok="";if(window.turnstile&&tsId!==null)turnstile.reset(tsId)}
+const tsPoll=setInterval(()=>{if(window.turnstile){clearInterval(tsPoll);tsInit()}},200);
+const capMsg=x=>/captcha/i.test((x&&x.message)||"")?"The human check didn’t pass. Refresh the page and try again (ad blockers can block it).":((x&&x.message)||"That didn’t work. Try again.");
 if(!sb)msg("Couldn’t load the sign-in service. Check your connection and refresh the page.");
 /* ---------- sign in / create account ---------- */
 const tab=u=>{up=u;$("#t1").classList.toggle("on",!u);$("#t2").classList.toggle("on",u);$("#go").textContent=u?"CREATE ACCOUNT":"SIGN IN";$("#p").autocomplete=u?"new-password":"current-password"};
 $("#t1").onclick=()=>tab(false);$("#t2").onclick=()=>tab(true);
-$("#fm").onsubmit=async e=>{e.preventDefault();if(!sb)return msg("Not connected yet.");const c={email:$("#e").value.trim(),password:$("#p").value};
-try{const r=up?await sb.auth.signUp({...c,options:{emailRedirectTo:new URL("confirmed.html",location.href).href}}):await sb.auth.signInWithPassword(c);if(r.error)throw r.error;if(up)msg("Account created. If email confirmation is on, check your inbox (and spam) to confirm it.")}catch(x){msg(x.message||"That didn’t work. Try again.")}};
-$("#fp").onclick=async()=>{if(!sb)return msg("Not connected yet.");const e=$("#e").value.trim();if(!e)return msg("Type your email first.");const r=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.href.split("#")[0]});msg(r.error?r.error.message:"If that email has an account, a reset link is on its way. Try not to forget this one too.")};
+$("#fm").onsubmit=async e=>{e.preventDefault();if(!sb)return msg("Not connected yet.");if(window.turnstile&&!tsTok)return msg("Hold on, the human check is still loading. Try again in a second.");const c={email:$("#e").value.trim(),password:$("#p").value},cap=tsTok?{captchaToken:tsTok}:{};
+try{const r=up?await sb.auth.signUp({...c,options:{emailRedirectTo:new URL("confirmed.html",location.href).href,...cap}}):await sb.auth.signInWithPassword({...c,options:cap});if(r.error)throw r.error;if(up)msg("Account created. If email confirmation is on, check your inbox (and spam) to confirm it.")}catch(x){msg(capMsg(x))}finally{tsReset()}};
+$("#fp").onclick=async()=>{if(!sb)return msg("Not connected yet.");const e=$("#e").value.trim();if(!e)return msg("Type your email first.");if(window.turnstile&&!tsTok)return msg("Hold on, the human check is still loading. Try again in a second.");const r=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.href.split("#")[0],...(tsTok?{captchaToken:tsTok}:{})});tsReset();msg(r.error?capMsg(r.error):"If that email has an account, a reset link is on its way. Try not to forget this one too.")};
 $("#gg").onclick=async()=>{if(!sb)return msg("Not connected yet.");const r=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href.split("#")[0].split("?")[0],queryParams:{prompt:"select_account"}}});if(r.error)msg(r.error.message)};
 $("#so").onclick=async()=>{if(!confirm("Sign out of BOOLEEAN?"))return;await sb.auth.signOut();show()};
 /* ---------- your orders ---------- */
