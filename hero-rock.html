@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BOOLEEAN hero preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== HERO: copy from here to the end of the hero </section> into your page ===== */
+:root{--ink:#14110f;--cream:#fff6dc;--bg:#ff7db8;--disc:#ffe14d;--txt:#14110f;--btn:#14110f;--btnfg:#ffe14d;--btnsh:#fff6dc;--dot:rgba(20,17,15,.2)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);font-family:'DM Sans',system-ui,sans-serif;color:var(--cream)}
+
+.hero{position:relative;overflow:hidden;isolation:isolate;background:var(--bg);padding:26px 20px 0}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(var(--dot) 2.2px,transparent 2.6px) 0 0/17px 17px;-webkit-mask-image:radial-gradient(circle at 50% 78%,#000 0,transparent 68%);mask-image:radial-gradient(circle at 50% 78%,#000 0,transparent 68%)}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr;align-items:center}
+.copy{position:relative;z-index:1}
+.hero h1{font-family:'Bricolage Grotesque','Arial Black',sans-serif;font-weight:800;font-size:clamp(2.6rem,12.5vw,5.4rem);line-height:.96;letter-spacing:-.035em;margin:0 0 24px;color:var(--txt)}
+.hero p{font-size:1.05rem;line-height:1.5;max-width:36ch;margin:0 0 20px;color:var(--txt);font-weight:500}
+.ctas{display:flex;flex-direction:column;gap:12px;max-width:380px}
+.btn{display:block;text-align:center;font:700 1rem/1.2 'DM Sans',sans-serif;padding:15px 22px;border:3px solid var(--ink);border-radius:999px;box-shadow:5px 5px 0 var(--ink);text-decoration:none;color:var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn.primary{background:var(--btn);color:var(--btnfg);box-shadow:5px 5px 0 var(--btnsh)}
+.btn.ghost{background:var(--cream)}
+
+.stage{position:relative;width:100%;max-width:460px;height:min(92vw,400px);margin:-10px auto 0;z-index:2}
+.disc{position:absolute;left:50%;bottom:-90px;width:min(92%,390px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:var(--disc);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+#rock{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;outline:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+#rock:active{cursor:grabbing}
+#rock:focus-visible{outline:3px dashed var(--ink);outline-offset:-6px;border-radius:24px}
+.bubble{position:absolute;top:2%;right:0;max-width:64%;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:18px 18px 4px 18px;box-shadow:4px 4px 0 var(--ink);padding:10px 14px;font:700 .95rem/1.25 'DM Sans',sans-serif;pointer-events:none;z-index:3;transform-origin:90% 100%}
+.bubble.pop{animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{0%{transform:scale(.55) rotate(-5deg);opacity:0}100%{transform:none;opacity:1}}
+.fb{display:none;position:absolute;inset:0;border:0;background:none;font-size:9rem;cursor:pointer;animation:bob 2.4s ease-in-out infinite}
+.nogl .fb{display:block}.nogl #rock{display:none}
+@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+
+@media(min-width:860px){
+  .hero{padding-top:56px}
+  .hero::after{-webkit-mask-image:radial-gradient(circle at 74% 55%,#000 0,transparent 60%);mask-image:radial-gradient(circle at 74% 55%,#000 0,transparent 60%)}
+  .wrap{grid-template-columns:1.15fr .85fr;gap:12px}
+  .stage{height:480px;max-width:none;margin:0}
+  .disc{width:420px;bottom:-60px}
+  .ctas{flex-direction:row;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.bubble.pop,.fb{animation:none}}
+
+/* placeholder header: keep YOUR real header, delete this */
+.fakehead{background:var(--ink);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;font:700 1.2rem 'Bricolage Grotesque',sans-serif;color:var(--cream)}
+</style>
+</head>
+<body>
+<div class="fakehead"><span>BOOLEEAN (your real header stays)</span><span>Login · Cart (0)</span></div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Your money was doing nothing anyway.</h1>
+      <p>Welcome to BOOLEEAN, the internet’s most unnecessary store. We sell solutions to problems you didn’t have. Professionally useless since absolutely no one asked.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#shop">Shop nonsense</a>
+        <a class="btn ghost" href="#faq">I have questions (I probably shouldn’t)</a>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="disc"></div>
+      <canvas id="rock" tabindex="0" role="button" aria-label="A cute grey rock with a face. Tap it, or drag sideways to spin it."></canvas>
+      <button class="fb" id="fb" type="button" aria-label="Tap the rock">🪨</button>
+      <div class="bubble pop" id="bubble" aria-live="polite">Hi. I’m listening.</div>
+    </div>
+  </div>
+</section>
+
+<script>
+(()=>{
+const stage=document.getElementById('stage'),canvas=document.getElementById('rock'),bubble=document.getElementById('bubble');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== EDIT THE ROCK'S COMMENTS HERE: ['what it says','mood'] =====
+   moods: idle, smug, shock, angry, love, sleepy */
+const C=[
+['Bro really tapped a rock. Touch grass, then come back.','smug'],
+['Ouch. I’m literally a rock and that still hurt emotionally.','shock'],
+['Your wallet: “not again.” Me: “it’s giving impulse buy.”','smug'],
+['No thoughts. Head empty. Only vibes.','sleepy'],
+['Paisa ped pe nahi ugta, bhai. Patthar pe toh bilkul nahi.','smug'],
+['Main character? Nah. I’m the background rock and I’m at peace.','smug'],
+['Aura +1000. You tapped me, you’re blessed now.','love'],
+['This store is unhinged and honestly so are you. Welcome.','love'],
+['Delulu is the solulu. Buy the nonsense.','smug'],
+['Been sitting here since the Stone Age. Still zero rizz.','sleepy'],
+['Stop poking me. No organs, but I have boundaries.','angry'],
+['Ek tap aur aur main tumhare cart mein. Zero warranty.','smug'],
+['POV: you came for a gift and left attached to a rock.','love'],
+['Bhai scroll kar na. The store is below, I’m just the hype man.','idle'],
+['That tap was mid. Try again, I believe in you.','angry'],
+['Living rent free in your head. Again.','smug'],
+['NPC behaviour: tap, tap, tap. Go buy something, legend.','smug'],
+['I’m not saying I’m a pet rock, but I’m literally a pet rock.','love'],
+['Sigma grindset: sit. Do nothing. Win.','smug'],
+['Bruh. I was napping.','sleepy'],
+['Saving money is cool. Wasting it on nonsense? Iconic.','smug'],
+['Gently please. Sedimentary, not stupid.','shock'],
+['This is peak brainrot and you’re here for it.','love'],
+['Tap me ten times, I’ll still say nothing useful. On brand.','smug'],
+['Tap me once more and I tell your mom you spent on a rock.','shock'],
+['Chalo ab shopping karo, warna main rolling stone ban jaunga.','idle']
+];
+let last=-1,touched=false,exprTimer;
+const pick=()=>{let i;do{i=Math.random()*C.length|0}while(i===last);last=i;return C[i]};
+const say=t=>{bubble.textContent=t;bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop')};
+setTimeout(()=>{if(!touched)say('Tap me. I dare you.')},6000);
+let onTap=()=>{touched=true;say(pick()[0])};
+
+function fallback(){stage.classList.add('nogl');document.getElementById('fb').onclick=()=>onTap()}
+
+function init(){
+  let r;try{r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){return fallback()}
+  r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  const V=THREE.Vector3,scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,50);
+  cam.position.set(0,.05,4.9);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xe6d6c0,1));
+  const key=new THREE.DirectionalLight(0xffffff,1);key.position.set(2.5,3,4);scene.add(key);
+  const rim=new THREE.DirectionalLight(0xff6f8f,1.3);rim.position.set(-3,1,-3);scene.add(rim);
+
+  /* chunky boulder: big flat planes, flat base, cool grey; the front stays calmer so the face sits flat */
+  const hs=(x,y,z)=>{const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)};
+  const L=(a,b,t)=>a+(b-a)*t;
+  const vn=(x,y,z)=>{const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=x-xi,yf=y-yi,zf=z-zi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf);
+    return L(L(L(hs(xi,yi,zi),hs(xi+1,yi,zi),u),L(hs(xi,yi+1,zi),hs(xi+1,yi+1,zi),u),v),L(L(hs(xi,yi,zi+1),hs(xi+1,yi,zi+1),u),L(hs(xi,yi+1,zi+1),hs(xi+1,yi+1,zi+1),u),v),w)};
+  const surf=d=>{d=d.clone().normalize();const f=Math.min(1,Math.max(0,d.z-.1)*2.2),
+    k=1+((vn(d.x*1.3+3,d.y*1.3+1,d.z*1.3+2)-.5)*.5+(vn(d.x*3.1+7,d.y*3.1+2,d.z*3.1+5)-.5)*.2)*(1-.8*f);
+    return new V(d.x*k*1.2,Math.max(d.y*k*.88,-.68),d.z*k)};
+  const geo=new THREE.IcosahedronGeometry(1,2),pos=geo.attributes.position,tmp=new V(),cols=[],c=new THREE.Color();
+  for(let i=0;i<pos.count;i++){const s=surf(tmp.fromBufferAttribute(pos,i));pos.setXYZ(i,s.x,s.y,s.z)}
+  for(let i=0;i<pos.count;i+=3){const j=Math.abs(Math.sin(i*78.233)*43758.5453)%1,cy=(pos.getY(i)+pos.getY(i+1)+pos.getY(i+2))/3;
+    c.setHSL(.6,.05+j*.04,Math.min(.74,Math.max(.36,.56+(j-.5)*.2+cy*.1)));for(let q=0;q<3;q++)cols.push(c.r,c.g,c.b)}
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));geo.computeVertexNormals();
+  const body=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true}));
+  const rock=new THREE.Group();rock.add(body);rock.position.y=-.1;scene.add(rock);
+
+  const place=(o,d,out)=>{body.add(o);const p=surf(d);o.position.copy(p).addScaledVector(d.clone().normalize(),out);o.lookAt(p.clone().multiplyScalar(2))};
+  const dark=new THREE.MeshBasicMaterial({color:0x1a1030,side:THREE.DoubleSide});
+
+  const eyes=[-1,1].map(s=>{
+    const g=new THREE.Group(),t=new THREE.Group(),bead=new THREE.Mesh(new THREE.SphereGeometry(.16,24,16),new THREE.MeshStandardMaterial({color:0x15101a,roughness:.15}));bead.scale.set(1,1.3,.45);
+    const w=new THREE.MeshBasicMaterial({color:0xffffff}),g1=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),w),g2=new THREE.Mesh(new THREE.SphereGeometry(.028,10,8),w);
+    g1.position.set(-.045,.085,.07);g2.position.set(.045,-.06,.07);
+    t.add(bead,g1,g2);g.add(t);place(g,new V(s*.38,-.04,1),.02);return{t,s}});
+  const mg=new THREE.Group(),arc=new THREE.Mesh(new THREE.TorusGeometry(.12,.03,8,24,Math.PI),dark),hole=new THREE.Mesh(new THREE.CircleGeometry(.08,24),dark);
+  mg.add(arc,hole);place(mg,new V(0,-.27,1),.025);
+  const bm=new THREE.MeshBasicMaterial({color:0xff8fa8,transparent:true,opacity:0});
+  [-1,1].forEach(s=>{const m=new THREE.Mesh(new THREE.CircleGeometry(.13,20),bm);m.scale.y=.6;place(m,new V(s*.66,-.2,.85),.035)});
+
+  /* moods: eye openness, pupil size, mouth (neg = smile, pos = frown), "o" mouth, brow tilt (pos = angry), brow lift, blush, pupil colour */
+  const E={
+    idle:{eye:1,pup:1,mouth:-.3,o:0,brow:0,by:0,blush:.2,pc:0},
+    smug:{eye:.5,pup:1,mouth:-.75,o:0,brow:.12,by:0,blush:.5,pc:0},
+    shock:{eye:1.1,pup:1.25,mouth:0,o:1,brow:0,by:0,blush:0,pc:0},
+    angry:{eye:.8,pup:1,mouth:.6,o:0,brow:.35,by:0,blush:0,pc:0},
+    love:{eye:1,pup:1.2,mouth:-.9,o:0,brow:0,by:0,blush:1,pc:0},
+    sleepy:{eye:.12,pup:1,mouth:.05,o:0,brow:0,by:0,blush:.35,pc:0}
+  };
+  const cur={...E.idle};let target=E.idle;
+  const setExpr=m=>{target=E[m]||E.idle};
+
+  let t=0,yaw=0,drag=false,idleAt=0,spinT=-1,bt=-1,nextBlink=2,sq=-1,seen=-9;
+  const look={x:0,y:0},lookT={x:0,y:0},clock=new THREE.Clock(),TAU=Math.PI*2;
+  addEventListener('pointermove',e=>{const b=stage.getBoundingClientRect();
+    lookT.x=Math.max(-1,Math.min(1,(e.clientX-b.left-b.width/2)/(b.width*.7)));
+    lookT.y=Math.max(-1,Math.min(1,-(e.clientY-b.top-b.height/2)/(b.height*.7)));seen=t},{passive:true});
+
+  function step(){
+    const dt=Math.min(clock.getDelta(),.05);t+=dt;
+    const a=1-Math.exp(-12*dt);
+    for(const k in cur)if(k!=='pc')cur[k]+=(target[k]-cur[k])*a;
+    if(t-seen>3){lookT.x=Math.sin(t*.5)*.6;lookT.y=Math.sin(t*.8)*.3}
+    look.x+=(lookT.x-look.x)*(1-Math.exp(-8*dt));look.y+=(lookT.y-look.y)*(1-Math.exp(-8*dt));
+
+    /* rotation: sway, drag anywhere through 360, spring back to the front, quick full spin on tap */
+    if(!drag&&t-idleAt>1.6)yaw+=(Math.round(yaw/TAU)*TAU-yaw)*(1-Math.exp(-3*dt));
+    let spin=0;
+    if(spinT>=0){spinT+=dt;if(spinT>=1)spinT=-1;else{const p=spinT;spin=(p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2)*TAU}}
+    rock.rotation.y=yaw+spin+(drag||reduce?0:Math.sin(t*.7)*.3);
+    rock.rotation.x=-look.y*.1;
+
+    if(sq>=0){sq+=dt;const q=Math.exp(-5*sq)*Math.sin(16*sq)*.16;rock.scale.set(1-q*.5,1+q,1-q*.5);rock.position.y=-.1+Math.max(0,q)*.6;if(sq>1.2){sq=-1;rock.scale.set(1,1,1);rock.position.y=-.1}}
+    else rock.scale.y=1+(reduce?0:Math.sin(t*1.6)*.012);
+
+    nextBlink-=dt;if(nextBlink<0&&bt<0){bt=0;nextBlink=2.5+Math.random()*3}
+    let bl=1;if(bt>=0){bt+=dt/.16;if(bt>=1)bt=-1;else bl=1-Math.sin(bt*Math.PI)*.92}
+    eyes.forEach(e=>{e.t.scale.set(cur.pup,cur.pup*cur.eye*bl,1);e.t.rotation.z=cur.brow*e.s;e.t.position.set(look.x*.05,look.y*.045,0)});
+    const m=cur.mouth;arc.scale.y=Math.abs(m)<.06?(m<0?-.06:.06):m;arc.visible=cur.o<.5;
+    hole.scale.set(cur.o,cur.o*1.25,1);hole.visible=cur.o>.05;
+    bm.opacity=cur.blush*.8;
+    r.render(scene,cam);
+  }
+
+  const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  new ResizeObserver(size).observe(stage);size();
+
+  onTap=()=>{touched=true;const[c,e]=pick();say(c);setExpr(e);spinT=reduce?-1:0;sq=0;clearTimeout(exprTimer);exprTimer=setTimeout(()=>setExpr('idle'),3800)};
+  let sx=0,sy=0,lx=0,moved=false,pid=null;
+  canvas.addEventListener('pointerdown',e=>{pid=e.pointerId;sx=lx=e.clientX;sy=e.clientY;moved=false;canvas.setPointerCapture(e.pointerId)});
+  canvas.addEventListener('pointermove',e=>{if(pid!==e.pointerId)return;
+    if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)>8)moved=drag=true;
+    if(drag){yaw+=(e.clientX-lx)*.014;idleAt=t}lx=e.clientX});
+  canvas.addEventListener('pointerup',e=>{if(pid!==e.pointerId)return;pid=null;if(!moved)onTap();drag=false;idleAt=t});
+  canvas.addEventListener('pointercancel',()=>{pid=null;drag=false});
+  canvas.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onTap()}});
+
+  /* render only while visible */
+  let vis=true,raf=0;
+  const loop=()=>{raf=0;if(!vis||document.hidden)return;step();raf=requestAnimationFrame(loop)};
+  const kick=()=>{if(!raf&&vis&&!document.hidden)raf=requestAnimationFrame(loop)};
+  new IntersectionObserver(([en])=>{vis=en.isIntersecting;kick()}).observe(stage);
+  document.addEventListener('visibilitychange',kick);kick();
+}
+
+/* load three.js after the page paints so the headline and buttons show instantly */
+function load(){const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=init;s.onerror=fallback;document.head.appendChild(s)}
+'requestIdleCallback' in window?requestIdleCallback(load,{timeout:1500}):setTimeout(load,300);
+})();
+</script>
+</body>
+</html>
