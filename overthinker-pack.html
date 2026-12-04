@@ -226,7 +226,7 @@ $("#gt").hidden=slides.length<2;$("#gt").innerHTML=slides.map((x,k)=>`<button ty
 $("#gt").onclick=e=>{const b=e.target.closest("[data-k]");if(b)show(+b.dataset.k)};
 if(slides.length)show(0);
 // real photos: put files named img/<product>-1.jpg, -2.jpg, -3.jpg in the repo; they appear here automatically
-(IMG[p.id]?[1,2,3]:[]).forEach(n=>{const im=new Image(),src="img/"+IMG[p.id]+"-"+n+".jpg";im.onload=()=>{const first=!slides.some(x=>!x.art),ai=slides.findIndex(x=>x.art);if(ai>-1)slides.splice(ai,1);slides.push({src,n});slides.sort((a,b)=>a.n-b.n);show(first?0:cur)};im.src=src});
+(IMG[p.id]?[1,2,3,4]:[]).forEach(n=>{const im=new Image(),src="img/"+IMG[p.id]+"-"+n+".jpg";im.onload=()=>{const first=!slides.some(x=>!x.art),ai=slides.findIndex(x=>x.art);if(ai>-1)slides.splice(ai,1);slides.push({src,n});slides.sort((a,b)=>a.n-b.n);show(first?0:cur)};im.src=src});
 const add=()=>{if(p.cs)return false;if(p.fs){const vals=[];for(let i=0;i<p.fs.length;i++){const f=p.fs[i],v=($("#g"+i).value||"").trim(),bad=(f.req&&!v)||(v.length>(f.max||60))||(f.num&&(!/^[0-9]{1,3}$/.test(v)||+v<1||+v>120));if(bad){$("#fe").hidden=false;$("#fe").textContent=f.e||"Please check this field.";$("#g"+i).focus();return false}vals.push(f.num?String(+v):v)}$("#fe").hidden=true;cart.push({id:p.id,c:vals});save();cn();return true}
 const a=$("#f1"),b=$("#f2");if((a&&!a.value.trim())||(b&&!b.value.trim())){$("#fe").hidden=false;$("#fe").textContent="Fill in the personalisation fields. We can’t roast a blank.";return false}
 $("#fe").hidden=true;cart.push({id:p.id,c:[a&&a.value.trim(),b&&b.value.trim()].filter(Boolean)});save();cn();return true};

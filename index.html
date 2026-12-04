@@ -249,7 +249,7 @@ function mkSlides(a,src,k,idx){const nm=(P.find(x=>x.id===k)||{}).n||"";
  const t0=setTimeout(()=>{const t=setInterval(()=>{if(document.hidden)return;imgs[i].classList.remove("on");dots[i].classList.remove("on");i=(i+1)%imgs.length;imgs[i].classList.add("on");dots[i].classList.add("on")},3200);SLT.push(t)},900+idx*700);SLT.push(t0)}
 function probe(){SLT.forEach(t=>{clearTimeout(t);clearInterval(t)});SLT=[];let idx=0;
  Object.keys(IMG).forEach(k=>{const arts=[...document.querySelectorAll('[data-pid="'+k+'"]')];if(!arts.length)return;const my=idx++;
-  Promise.all([1,2,3].map(n=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.src);im.onerror=()=>r(null);im.src="img/"+IMG[k]+"-"+n+".jpg"}))).then(l=>{const src=l.filter(Boolean);if(src.length)arts.forEach(a=>mkSlides(a,src,k,my))})})}
+  Promise.all([1,2,3,4].map(n=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.src);im.onerror=()=>r(null);im.src="img/"+IMG[k]+"-"+n+".jpg"}))).then(l=>{const src=l.filter(Boolean);if(src.length)arts.forEach(a=>mkSlides(a,src,k,my))})})}
 function renderGrid(){E("#grid",P.filter(p=>!p.addon&&!p.off).map(p=>{const cs=!!p.cs;return `<a class="card${cs?" soon":""}" href="${purl(p.id)}"><div class="art" data-pid="${p.id}" style="background:${BG[p.id]}">${pic(p.id)}</div><div class="tags"><span class="tag ${p.t=="Digital"?"dg":""}">${p.t}</span>${cs?'<span class="tag cs">Coming soon</span>':""}</div><h3>${p.n}</h3><p>${p.s}</p><div class="p"><span class="pr">${rs(p.pr)}</span>${cs?'<span class="btn off" aria-disabled="true">COMING SOON</span>':`<span class="btn">${p.cta}</span>`}</div></a>`}).join(""));probe()}
 renderGrid();
 E("#rp",P.map(p=>`<option value="${p.id}">${p.n}</option>`).join(""));
