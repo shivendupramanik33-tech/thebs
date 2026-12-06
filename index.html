@@ -122,7 +122,19 @@ section{position:relative}
 .soonbox{margin:14px 0}.soonbox .btn{width:100%}
 nav button,nav a.lb{min-height:44px}summary{min-height:44px;align-items:center}.stars button{min-width:44px;min-height:44px}
 .bell{margin:14px 0}.bell svg{width:100%;max-width:380px;background:#DAD5C8;border:3px solid var(--k);border-radius:14px;display:block}.bell figcaption{font-weight:700;font-size:15px;margin-top:6px}
-#rt{margin:0 0 18px}
+#retired,#rt{margin:0 0 18px}
+/* profile menu */
+.pm{position:relative}
+nav .pm .pbtn{display:flex;align-items:center;gap:7px;background:#fff;color:var(--k);padding:6px 14px 6px 10px;border:0;border-radius:999px;cursor:pointer;font:inherit;font-weight:700}
+nav .pm .pbtn:hover{background:var(--y)}
+.pmenu{position:absolute;right:0;top:calc(100% + 10px);min-width:236px;background:var(--c);color:var(--k);border:3px solid var(--k);border-radius:16px;box-shadow:5px 5px 0 var(--y);padding:6px;z-index:30}
+.pmenu[hidden]{display:none}
+.pmenu .pwho{margin:0;padding:8px 12px 10px;font-size:13px;border-bottom:2px dashed rgba(10,10,10,.3);word-break:break-all;opacity:.8}
+nav .pmenu a,nav .pmenu button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:11px 12px;margin:0;font:inherit;font-weight:700;color:var(--k);text-decoration:none;cursor:pointer}
+.pmenu a small{font-weight:500;opacity:.65}
+nav .pmenu a:hover,nav .pmenu button:hover,nav .pmenu a:focus-visible,nav .pmenu button:focus-visible{background:var(--y)}
+.pmenu .pc{background:var(--k);color:var(--y);border-radius:999px;padding:1px 9px;font-size:13px}
+@media(max-width:520px){nav .w{gap:10px}nav .lg img{height:38px}.pm .pbtn span{display:none}nav .pm .pbtn{padding:6px 10px}.pmenu{position:fixed;left:12px;right:12px;top:66px;min-width:0}}
 @media(max-width:640px){section{padding:56px 0}.card{padding:20px}.hero p{font-size:18px}}
 .art.sl{position:relative;display:block}.art.sl .trk{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.art.sl .trk::-webkit-scrollbar{display:none}.art.sl .trk>img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;transform:none!important;transition:none;-webkit-user-drag:none;user-select:none}.art.sl .trk>.sld{flex:0 0 100%;height:100%;display:grid;place-items:center;scroll-snap-align:start;scroll-snap-stop:always}
 .dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:2;pointer-events:none}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.7);border:1.5px solid #0a0a0a}.dots i.on{background:#E6FF00}
@@ -171,7 +183,7 @@ footer .fg span:not(.fh){font-size:15px}
 @media(prefers-reduced-motion:reduce){.bubble.pop,.fb{animation:none}}
 </style></head><body>
 <div id="load" role="status"><div><img data-logo alt="BOOLEEAN" style="width:min(320px,70vw)"><p id="lt">Convincing the rock to show up…</p></div></div>
-<nav><div class="w"><a class="lg" href="#" aria-label="BOOLEEAN home"><img data-logo alt="BOOLEEAN"></a><a class="l" href="#shop">Nonsense</a><a class="l" href="#reviews">Regrets</a><a class="l" href="#faq">FAQ</a><a class="lb" href="login.html">Login</a><button id="cb" aria-label="Open cart">Cart (<span id="cn">0</span>)</button></div></nav>
+<nav><div class="w"><a class="lg" href="#" aria-label="BOOLEEAN home"><img data-logo alt="BOOLEEAN"></a><a class="l" href="#shop">Nonsense</a><a class="l" href="#reviews">Regrets</a><a class="l" href="#faq">FAQ</a><a class="lb" id="lb" href="login.html">Login</a><div class="pm" id="pm" hidden><button type="button" class="pbtn" id="pbtn" aria-haspopup="true" aria-expanded="false" aria-controls="pmenu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 21c.8-4.4 4.2-6.6 8-6.6s7.2 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Profile</span></button><div class="pmenu" id="pmenu" role="menu" hidden><p class="pwho" id="pwho"></p><a role="menuitem" href="login.html#orders">My orders <small>what I bought</small></a><a role="menuitem" href="login.html#pending">Pending payments <span class="pc" id="ppc" hidden>0</span></a><a role="menuitem" href="#faq">Help &amp; FAQ</a><button type="button" role="menuitem" id="pso">Sign out</button></div></div><button id="cb" aria-label="Open cart">Cart (<span id="cn">0</span>)</button></div></nav>
 
 <header class="hero"><div class="w"><div class="copy">
 <h1>Your money was doing nothing anyway.</h1>
@@ -185,7 +197,7 @@ footer .fg span:not(.fh){font-size:15px}
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
 <main id="main">
-<section id="shop"><div class="w"><h2>The flea market of bad ideas</h2><p id="rt" class="note" role="status" hidden>That one has retired.</p>
+<section id="shop"><div class="w"><h2>The flea market of bad ideas</h2><p id="retired" class="note" role="status" hidden>That one has retired.</p>
 <p class="sub" id="sh">One rock (coming soon). Five digital things. Every price is real, every claim is mostly true.</p>
 <div class="grid" id="grid"></div></div></section>
 
@@ -317,6 +329,22 @@ const card=v=>`<figure class="rv"><p>${"★".repeat(v.rating)} <small>${esc(P.fi
 if(pub.length||mine.length)E("#rvl",mine.map(card).join("")+pub.map(card).join(""))}
 const sbc=window.supabase?supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY):null;
 loadReviews();
+/* ---- header: "Login" becomes "Profile" (with a menu) once someone is signed in ---- */
+const lb=$("#lb"),pm=$("#pm"),pbtn=$("#pbtn"),pmenu=$("#pmenu");
+function menu(open){pmenu.hidden=!open;pbtn.setAttribute("aria-expanded",String(open))}
+try{if(localStorage.getItem("sb-ttaqayskweukbkvxoqds-auth-token")){lb.hidden=true;pm.hidden=false}}catch(e){}/* no flash while we confirm */
+async function syncHeader(){if(!sbc)return;let u=null;try{const{data}=await sbc.auth.getSession();u=data.session&&data.session.user}catch(e){}
+ lb.hidden=!!u;pm.hidden=!u;if(!u){menu(false);return}
+ $("#pwho").textContent="Signed in as "+(u.email||"you");
+ try{const r=await sbc.from("orders").select("id",{count:"exact",head:true}).eq("payment_status","pending").neq("fulfilment_status","cancelled");
+  const n=r.count||0;$("#ppc").textContent=n;$("#ppc").hidden=!n}catch(e){}}
+pbtn.onclick=e=>{e.stopPropagation();menu(pmenu.hidden)};
+document.addEventListener("click",e=>{if(!pm.contains(e.target))menu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pmenu.hidden){menu(false);pbtn.focus()}});
+pmenu.addEventListener("click",e=>{if(e.target.closest("a"))menu(false)});
+$("#pso").onclick=async()=>{if(!confirm("Sign out of BOOLEEAN?"))return;try{await sbc.auth.signOut()}catch(e){}menu(false);syncHeader()};
+if(sbc){sbc.auth.onAuthStateChange(()=>{setTimeout(syncHeader,0)});syncHeader()}
+
 $("#rf").onsubmit=async e=>{e.preventDefault();const m=$("#rm");m.hidden=true;const bad=t=>{m.textContent=t;m.hidden=false};
 if(!star){bad("Pick a star rating first. Even one star counts.");return}
 if(!sbc){bad("Reviews aren’t available right now. Please try again later.");return}
@@ -324,8 +352,8 @@ const tx=$("#rt").value.trim();if(tx.length<10){bad("Tell us a bit more. Reviews
 try{const {data}=await sbc.auth.getSession();const u=data.session&&data.session.user;
 if(!u){m.innerHTML='Please <a href="login.html">log in</a> first so we can check your purchase. Then come back and send your regrets.';m.hidden=false;return}
 const r=await sbc.from("reviews").insert({product_id:$("#rp").value,user_id:u.id,display_name:$("#rn").value.trim(),rating:star,body:$("#rt").value.trim()});
-if(r.error){bad(r.error.code==="23505"?"You’ve already reviewed this one. One regret per product.":"That didn’t save. Please try again.");return}
-e.target.reset();star=0;paint(0);await loadReviews();$("#rvl").scrollIntoView({behavior:"smooth",block:"center"})}catch(x){bad("That didn’t save. Please try again.")}};
+if(r.error){console.error("review insert",r.error);bad(r.error.code==="23505"?"You’ve already reviewed this one. One regret per product.":(r.error.code==="42501"||/jwt|expired|permission/i.test(r.error.message||""))?"Your login expired. Please log in again, then send your regrets.":"That didn’t save. Please try again.");return}
+e.target.reset();star=0;paint(0);m.textContent="Thank you! Your regret was received. It will appear here once we’ve had a look.";m.hidden=false;await loadReviews();$("#rvl").scrollIntoView({behavior:"smooth",block:"center"})}catch(x){console.error("review",x);bad("That didn’t save. Please try again.")}};
 let star=0;const st=$("#st");st.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-s="${n}" aria-label="${n} star${n>1?"s":""}">★</button>`).join("");
 const paint=n=>st.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i<n));
 st.onclick=e=>{const b=e.target.closest("[data-s]");if(b){star=+b.dataset.s;paint(star)}};st.onmouseover=e=>{const b=e.target.closest("[data-s]");if(b)paint(+b.dataset.s)};st.onmouseleave=()=>paint(star);
@@ -343,7 +371,7 @@ const rm=cart.filter(c=>{const p=P.find(x=>x.id===c.id);return p&&(p.cs||p.off)}
 if(rm.length){cart=cart.filter(c=>!rm.includes(c));save();const m=$("#cm");m.textContent="The Emotional Support Rock is coming soon, so we took it out of your cart.";m.hidden=false}
 renderGrid();draw()}
 syncSoon();applyLive().then(ch=>{if(ch)syncSoon()});
-if(/[?&]retired=1/.test(location.search)){$("#rt").hidden=false;try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
+if(/[?&]retired=1/.test(location.search)){$("#retired").hidden=false;try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
 /* hero rock: 3D from your photo, drag to spin, tap for comments */
 (()=>{
 const stage=document.getElementById('stage'),canvas=document.getElementById('rock'),bubble=document.getElementById('bubble');
