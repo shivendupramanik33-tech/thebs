@@ -70,7 +70,7 @@ label{font-weight:700;font-size:15px}
 .x{float:right;background:none;border:0;font-size:26px}
 #drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:var(--c);border-left:3px solid var(--k);z-index:50;transform:translateX(105%);transition:transform .3s;padding:22px;display:flex;flex-direction:column;gap:10px;overflow:auto}
 #drawer.o{transform:none}
-.ci{display:flex;justify-content:space-between;gap:8px;border-bottom:2px dashed var(--k);padding:8px 0}
+.ci{display:flex;gap:12px;align-items:flex-start;border-bottom:2px dashed var(--k);padding:14px 0}.cim{flex:0 0 104px;width:104px;aspect-ratio:4/3;border:3px solid var(--k);border-radius:12px;overflow:hidden;display:grid;place-items:center;box-shadow:3px 3px 0 var(--k);text-decoration:none}.cim img{width:100%;height:100%;object-fit:cover;display:block}.cim svg{width:78%;height:90%}.cbd{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.cnm{font:17px/1.15 "Bowlby One",sans-serif;text-decoration:none;color:inherit}.cds{font-size:13px;line-height:1.4;margin:0;color:#333;display:block}.cbd small{font-size:13px;background:#fff;border:2px solid var(--k);border-radius:8px;padding:2px 8px;align-self:flex-start;word-break:break-word}.crw{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px}.cpr{font:18px "Bowlby One",sans-serif}.crm{border:2px solid var(--k);background:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:3px 10px;cursor:pointer}
 .note{font-size:14px;background:var(--y);border:2px solid var(--k);border-radius:12px;padding:8px 12px}
 .rv{background:#fff;border:3px solid var(--k);border-radius:18px;padding:18px}
 .dark{background:var(--k);color:var(--c)}.dark h2{color:var(--y)}
@@ -124,9 +124,9 @@ nav button,nav a.lb{min-height:44px}summary{min-height:44px;align-items:center}.
 .bell{margin:14px 0}.bell svg{width:100%;max-width:380px;background:#DAD5C8;border:3px solid var(--k);border-radius:14px;display:block}.bell figcaption{font-weight:700;font-size:15px;margin-top:6px}
 #rt{margin:0 0 18px}
 @media(max-width:640px){section{padding:56px 0}.card{padding:20px}.hero p{font-size:18px}}
-.art.sl{position:relative;display:block}.art.sl img{position:absolute;inset:0;opacity:0;transform:none;transition:opacity .8s ease}.art.sl img.on{opacity:1}
-.card:hover .art.sl img{transform:scale(1.04)}.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:2}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.7);border:1.5px solid #0a0a0a}.dots i.on{background:#E6FF00}
-@media(prefers-reduced-motion:reduce){.art.sl img{transition:none}}
+.art.sl{position:relative;display:block}.art.sl .trk{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.art.sl .trk::-webkit-scrollbar{display:none}.art.sl .trk>img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;transform:none!important;transition:none;-webkit-user-drag:none;user-select:none}.art.sl .trk>.sld{flex:0 0 100%;height:100%;display:grid;place-items:center;scroll-snap-align:start;scroll-snap-stop:always}
+.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:2;pointer-events:none}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.7);border:1.5px solid #0a0a0a}.dots i.on{background:#E6FF00}
+
 /* footer: short and tidy */
 footer{padding:30px 0 20px}
 footer .fname{display:block;font-family:'Bricolage Grotesque','Arial Black',sans-serif;font-weight:800;font-size:clamp(30px,5vw,42px);letter-spacing:-.03em;line-height:1;color:var(--y)}
@@ -253,23 +253,32 @@ const IMG={rock00:"rock",otc01:"overthinker",idea99:"manual",avg06:"average",cbr
 const BG={rock00:"#E6FF00",otc01:"#C9B8FF",cbr05:"#B8F2D0",avg06:"#DAD5C8",idea99:"#FF5CAA",rpp03:"#E6FF00",rc04:"#ffb199"};
 const doc=(t,u,c)=>`<svg viewBox="0 0 160 110"><rect x="30" y="8" width="100" height="94" rx="6" fill="#fff8e7" stroke="#0a0a0a" stroke-width="4"/><rect x="40" y="18" width="80" height="8" rx="3" fill="${c}"/><text x="80" y="50" text-anchor="middle" font-family="Bowlby One" font-size="14">${t}</text><text x="80" y="66" text-anchor="middle" font-size="9" font-family="Space Grotesk" font-weight="700">${u}</text><path d="M46 88h34M92 88h20" stroke="#0a0a0a" stroke-width="3"/><circle cx="124" cy="92" r="12" fill="${c}" stroke="#0a0a0a" stroke-width="3"/></svg>`;
 const PH={rock00:"The Emotional Support Rock in kraft paper with the BOOLEEAN logo",otc01:"A Certified Overthinker certificate held in two hands",idea99:"The printed booklet cover of 99 Stupidly Funny Things to Sell Online"};
-const pic=id=>PH[id]?`<img src="img/${IMG[id]}-1.jpg?v=3" alt="${PH[id]}" loading="lazy" width="1100" height="821">`:art(id);
+const pic=id=>PH[id]?`<img src="img/${IMG[id]}-1.jpg?v=7" alt="${PH[id]}" loading="lazy" width="1100" height="821">`:art(id);
 const AVGART=`<svg viewBox="0 0 160 110"><rect x="30" y="6" width="100" height="98" rx="6" fill="#fff8e7" stroke="#0a0a0a" stroke-width="4"/><text x="80" y="24" text-anchor="middle" font-family="Bowlby One" font-size="11">AVERAGE</text><path d="M42 84H118" stroke="#0a0a0a" stroke-width="3"/><path d="M44 84C58 84 66 42 80 42S102 84 116 84" fill="#efece2" stroke="#0a0a0a" stroke-width="3"/><circle cx="80" cy="42" r="4.5" fill="#FF3B30" stroke="#0a0a0a" stroke-width="2"/><text x="80" y="35" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="9">you</text><text x="80" y="97" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="7">ADEQUATE</text></svg>`;
 const art=id=>({rock00:`<svg viewBox="0 0 160 110"><ellipse cx="80" cy="102" rx="50" ry="6" fill="rgba(0,0,0,.25)"/><path d="M22 90C12 60 28 26 68 16c36-8 72 10 82 46 8 26-5 40-30 42-36 4-80 0-98-14z" fill="#9a968c" stroke="#0a0a0a" stroke-width="4"/><circle cx="60" cy="62" r="11" fill="#fff" stroke="#0a0a0a" stroke-width="3"/><circle cx="102" cy="62" r="11" fill="#fff" stroke="#0a0a0a" stroke-width="3"/><circle cx="62" cy="63" r="5" fill="#0a0a0a"/><circle cx="104" cy="63" r="5" fill="#0a0a0a"/><path d="M68 82q13 10 26 0" stroke="#0a0a0a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M80 18v-8" stroke="#0a0a0a" stroke-width="3"/><path d="M80 12c-4-9-14-10-18-7 3 8 11 10 18 7zM80 12c4-9 14-10 18-7-3 8-11 10-18 7z" fill="#37d67a" stroke="#0a0a0a" stroke-width="2.5"/></svg>`,
 otc01:doc("CERTIFIED","OVERTHINKER","#E6FF00"),cbr05:doc("BREATHING","CERTIFICATE","#37D67A"),avg06:AVGART,rpp03:doc("PARKING","ROCKS ONLY","#FF5CAA"),rc04:doc("ROAST","CERTIFICATE","#FF3B30"),
 idea99:`<svg viewBox="0 0 160 110"><rect x="42" y="8" width="84" height="96" rx="6" fill="#1F3BFF" stroke="#0a0a0a" stroke-width="4"/><rect x="42" y="8" width="12" height="96" fill="#0a0a0a"/><text x="92" y="42" text-anchor="middle" font-family="Bowlby One" font-size="22" fill="#E6FF00">99</text><text x="92" y="60" text-anchor="middle" font-family="Bowlby One" font-size="8" fill="#fff">STUPIDLY FUNNY</text><text x="92" y="72" text-anchor="middle" font-family="Bowlby One" font-size="8" fill="#fff">THINGS TO SELL</text></svg>`})[id];
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;let SLT=[],SYNC=[];
-/* Auto-sliding photos: each card shows every photo it has in /img (name-1.jpg, name-2.jpg, name-3.jpg), one after another. */
-function mkSlides(a,src,k,idx){const nm=(P.find(x=>x.id===k)||{}).n||"";
- a.classList.add("sl");a.innerHTML=src.map((u,i)=>`<img class="${i?"":"on"}" src="${u}" alt="${nm} photo ${i+1}" loading="lazy">`).join("")+(src.length>1?`<span class="dots" aria-hidden="true">${src.map((u,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</span>`:"");
- if(src.length<2||REDUCED)return;const imgs=a.querySelectorAll("img"),dots=a.querySelectorAll(".dots i");let i=0;
- SYNC.push(()=>{imgs[i].classList.remove("on");dots[i].classList.remove("on");i=(i+1)%imgs.length;imgs[i].classList.add("on");dots[i].classList.add("on")});
- /* ONE shared timer: every card always starts on photo 1 and they all flip 1 -> 2 -> 3 -> 1 together */
+/* Photos on each card: auto-slide + swipe with a finger (native scroll-snap, so it feels like any phone gallery). Photos are name-1.jpg, name-2.jpg, name-3.jpg in /img. */
+function mkSlides(a,src,k,idx){const nm=(P.find(x=>x.id===k)||{}).n||"",n=src.length;
+ a.classList.add("sl");
+ a.innerHTML=`<div class="trk">${src.concat(n>1?[src[0]]:[]).map((u,i)=>`<img src="${u}" alt="${i<n?nm+" photo "+(i+1):""}"${i>=n?' aria-hidden="true"':""} draggable="false">`).join("")}</div>`+(n>1?`<span class="dots" aria-hidden="true">${src.map((u,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</span>`:"");
+ if(n<2)return;
+ const trk=a.querySelector(".trk"),dots=[...a.querySelectorAll(".dots i")],w=()=>trk.clientWidth||1;let i=0,hold=0,st;
+ const dot=j=>dots.forEach((d,m)=>d.classList.toggle("on",m===j%n));
+ /* the last slide is a copy of the first one: when we reach it we silently jump back to the real first photo, so the loop never rewinds */
+ const home=()=>{trk.style.scrollSnapType="none";trk.scrollLeft=0;i=0;dot(0);requestAnimationFrame(()=>{trk.style.scrollSnapType=""})};
+ trk.addEventListener("scroll",()=>{const j=Math.round(trk.scrollLeft/w());if(j!==i){i=j;dot(j)}clearTimeout(st);st=setTimeout(()=>{if(Math.round(trk.scrollLeft/w())>=n)home()},160)},{passive:true});
+ /* the moment a finger (or mouse wheel) touches this card, auto-slide leaves it alone for 9 seconds */
+ ["touchstart","pointerdown","wheel"].forEach(ev=>trk.addEventListener(ev,()=>{hold=Date.now()+9000},{passive:true}));
+ if(REDUCED)return;
+ SYNC.push(()=>{if(Date.now()<hold||!trk.clientWidth)return;trk.scrollTo({left:(i+1)*w(),behavior:"smooth"})});
+ /* ONE shared timer: all cards start on photo 1 and flip together, until someone swipes one */
  SLT.forEach(t=>{clearTimeout(t);clearInterval(t)});SLT=[];
  SLT.push(setInterval(()=>{if(document.hidden)return;SYNC.forEach(f=>f())},3200))}
 function probe(){SLT.forEach(t=>{clearTimeout(t);clearInterval(t)});SLT=[];SYNC=[];let idx=0;
  Object.keys(IMG).forEach(k=>{const arts=[...document.querySelectorAll('[data-pid="'+k+'"]')];if(!arts.length)return;const my=idx++;
-  Promise.all([1,2,3].map(n=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.src);im.onerror=()=>r(null);im.src="img/"+IMG[k]+"-"+n+".jpg?v=3"}))).then(l=>{const src=l.filter(Boolean);if(src.length)arts.forEach(a=>mkSlides(a,src,k,my))})})}
+  Promise.all([1,2,3].map(n=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.src);im.onerror=()=>r(null);im.src="img/"+IMG[k]+"-"+n+".jpg?v=7"}))).then(l=>{const src=l.filter(Boolean);if(src.length)arts.forEach(a=>mkSlides(a,src,k,my))})})}
 function renderGrid(){E("#grid",P.filter(p=>!p.addon&&!p.off).map(p=>{const cs=!!p.cs;return `<a class="card${cs?" soon":""}" href="${purl(p.id)}"><div class="art" data-pid="${p.id}" style="background:${BG[p.id]}">${pic(p.id)}</div><div class="tags"><span class="tag ${p.t=="Digital"?"dg":""}">${p.t}</span>${cs?'<span class="tag cs">Coming soon</span>':""}</div><h3>${p.n}</h3><p>${p.s}</p><div class="p"><span class="pr">${rs(p.pr)}</span>${cs?'<span class="btn off" aria-disabled="true">COMING SOON</span>':`<span class="btn">${p.cta}</span>`}</div></a>`}).join(""));probe()}
 renderGrid();
 E("#rp",P.map(p=>`<option value="${p.id}">${p.n}</option>`).join(""));
@@ -285,8 +294,11 @@ function up(){const p=P.find(x=>x.id=="rpp03");dlg.innerHTML=`<button class="x" 
 $("#ua").onclick=()=>{const v=$("#uf").value.trim();if(!v){$("#ue").hidden=false;$("#ue").textContent="Give the rock a name first. Parking passes need names.";return}cart.push({id:"rpp03",c:[v]});save();draw();dlg.close();$("#drawer").classList.add("o")};
 $("#un").onclick=()=>{dlg.close();$("#drawer").classList.add("o")}}
 // cart
+const LB={otc01:["Overthinker"],cbr05:["Name on certificate","Age (years)"],avg06:["Name on certificate","Particularly average at"],rc04:["Recipient","Their achievement"],rpp03:["Name on the pass"]};
+const thumb=id=>IMG[id]?`<img src="img/${IMG[id]}-1.jpg?v=7" alt="" loading="lazy">`:art(id);
 function draw(){$("#cn").textContent=cart.length;const sub=cart.reduce((s,c)=>s+P.find(p=>p.id==c.id).pr,0),ship=cart.some(c=>c.id=="rock00")?CONFIG.SHIPPING:0;
-E("#ci",cart.length?cart.map((c,i)=>{const p=P.find(x=>x.id==c.id);return `<div class="ci"><span>${p.n}${c.c.length?`<br><small>${c.c.filter(Boolean).map(esc).join(" / ")}</small>`:""}</span><span>${rs(p.pr)} <button aria-label="Remove ${p.n}" data-r="${i}" style="border:0;background:none">✕</button></span></div>`}).join(""):"<p>Empty. Your bank account is relieved, your rock is not.</p>");
+E("#ci",cart.length?cart.map((c,i)=>{const p=P.find(x=>x.id==c.id),lb=LB[p.id]||[],dt=(c.c||[]).map((v,j)=>v?`<small><b>${esc(lb[j]||"Note")}:</b> ${esc(v)}</small>`:"").join("");
+return `<div class="ci"><a class="cim" href="${purl(p.id)}" style="background:${BG[p.id]}" aria-label="View ${esc(p.n)}">${thumb(p.id)}</a><div class="cbd"><span class="tag ${p.t=="Digital"?"dg":""}">${p.t}</span><a class="cnm" href="${purl(p.id)}">${p.n}</a><p class="cds">${p.s}</p>${dt}<div class="crw"><b class="cpr">${rs(p.pr)}</b><button class="crm" aria-label="Remove ${esc(p.n)}" data-r="${i}">Remove ✕</button></div></div></div>`}).join(""):"<p>Empty. Your bank account is relieved, your rock is not.</p>");
 E("#ct",cart.length?`<p>Subtotal ${rs(sub)}<br>Shipping ${ship?rs(ship):"₹0 (digital only)"}<br><b>Total ${rs(sub+ship)}</b></p>`:"");$("#co").disabled=!cart.length}
 $("#ci").onclick=e=>{const r=e.target.closest("[data-r]");if(r){cart.splice(+r.dataset.r,1);save();draw()}};
 $("#cb").onclick=()=>$("#drawer").classList.add("o");$("#cx").onclick=()=>$("#drawer").classList.remove("o");
