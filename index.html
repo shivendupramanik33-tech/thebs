@@ -17,14 +17,14 @@
 <meta property="og:title" content="BOOLEEAN — The internet’s most unnecessary store">
 <meta property="og:description" content="Emotional support rocks, joke certificates and other things nobody needs. BOOLEEAN is the internet’s most unnecessary store.">
 <meta property="og:url" content="https://booleean.shop/">
-<meta property="og:image" content="https://booleean.shop/og-image.png">
+<meta property="og:image" content="https://booleean.shop/share-cat.png">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="BOOLEEAN logo: a cat in pixel sunglasses above the BOOLEEAN wordmark">
+<meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="A cute cat doodle, the BOOLEEAN mascot">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BOOLEEAN — The internet’s most unnecessary store">
 <meta name="twitter:description" content="Emotional support rocks, joke certificates and other things nobody needs. BOOLEEAN is the internet’s most unnecessary store.">
-<meta name="twitter:image" content="https://booleean.shop/og-image.png">
+<meta name="twitter:image" content="https://booleean.shop/share-cat.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://booleean.shop/#org", "name": "BOOLEEAN", "url": "https://booleean.shop/", "logo": "https://booleean.shop/android-chrome-512x512.png", "email": "booleean.shop@gmail.com", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "booleean.shop@gmail.com", "availableLanguage": "English"}}, {"@type": "WebSite", "@id": "https://booleean.shop/#website", "url": "https://booleean.shop/", "name": "BOOLEEAN", "description": "Emotional support rocks, joke certificates and other things nobody needs. BOOLEEAN is the internet’s most unnecessary store.", "inLanguage": "en-IN", "publisher": {"@id": "https://booleean.shop/#org"}}, {"@type": "ItemList", "name": "BOOLEEAN products", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://booleean.shop/overthinker-pack.html", "name": "Certified Overthinker Pack"}, {"@type": "ListItem", "position": 2, "url": "https://booleean.shop/breathing-certificate.html", "name": "Certificate of Consecutive Breathing"}, {"@type": "ListItem", "position": 3, "url": "https://booleean.shop/adequately-average-certificate.html", "name": "Certificate of Being Adequately Average"}, {"@type": "ListItem", "position": 4, "url": "https://booleean.shop/99-funny-things-to-sell-online.html", "name": "99 Stupidly Funny Things to Sell Online"}, {"@type": "ListItem", "position": 5, "url": "https://booleean.shop/roast-certificate.html", "name": "Personalised Roast Certificate"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
@@ -123,6 +123,15 @@ section{position:relative}
 nav button,nav a.lb{min-height:44px}summary{min-height:44px;align-items:center}.stars button{min-width:44px;min-height:44px}
 .bell{margin:14px 0}.bell svg{width:100%;max-width:380px;background:#DAD5C8;border:3px solid var(--k);border-radius:14px;display:block}.bell figcaption{font-weight:700;font-size:15px;margin-top:6px}
 #retired,#rt{margin:0 0 18px}
+/* cart + menu + review tweaks */
+nav .pmenu a[hidden]{display:none}
+#co[hidden]{display:none}
+.cterms{margin:auto 0 0;padding-top:14px;border-top:2px dashed rgba(10,10,10,.25);font-size:12.5px;line-height:1.5;color:#555}.cterms[hidden]{display:none}.cterms a{color:inherit}
+.rv .rvact{margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.rv .rvact .tag{margin:0}
+.rvb{border:2px solid var(--k);background:#fff;border-radius:999px;font:700 13px 'Space Grotesk',sans-serif;padding:4px 14px;cursor:pointer;color:var(--k)}.rvb:hover{background:var(--y)}.rvb.rvd{background:#ffe3ec}.rvb:disabled{opacity:.6;cursor:wait}
+.rve label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}.rve input,.rve textarea{width:100%;border:3px solid var(--k);border-radius:12px;padding:8px 10px;font:inherit;background:#fff;color:var(--k)}
+.rve .rst button{background:none;border:0;font-size:30px;line-height:1;cursor:pointer;color:#c9c9c9;padding:0 3px}.rve .rst button.on{color:var(--k)}
+.rvm{margin:8px 0 0;font-size:14px;font-weight:700}
 /* profile menu */
 .pm{position:relative}
 nav .pm .pbtn{display:flex;align-items:center;gap:7px;background:#fff;color:var(--k);padding:6px 14px 6px 10px;border:0;border-radius:999px;cursor:pointer;font:inherit;font-weight:700}
@@ -183,7 +192,7 @@ footer .fg span:not(.fh){font-size:15px}
 @media(prefers-reduced-motion:reduce){.bubble.pop,.fb{animation:none}}
 </style></head><body>
 <div id="load" role="status"><div><img data-logo alt="BOOLEEAN" style="width:min(320px,70vw)"><p id="lt">Convincing the rock to show up…</p></div></div>
-<nav><div class="w"><a class="lg" href="#" aria-label="BOOLEEAN home"><img data-logo alt="BOOLEEAN"></a><a class="l" href="#shop">Nonsense</a><a class="l" href="#reviews">Regrets</a><a class="l" href="#faq">FAQ</a><a class="lb" id="lb" href="login.html">Login</a><div class="pm" id="pm" hidden><button type="button" class="pbtn" id="pbtn" aria-haspopup="true" aria-expanded="false" aria-controls="pmenu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 21c.8-4.4 4.2-6.6 8-6.6s7.2 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Profile</span></button><div class="pmenu" id="pmenu" role="menu" hidden><p class="pwho" id="pwho"></p><a role="menuitem" href="login.html#orders">Stuff I bought </a><a role="menuitem" href="login.html#pending">Pending payments <span class="pc" id="ppc" hidden>0</span></a><a role="menuitem" href="#faq">Help &amp; FAQ</a><button type="button" role="menuitem" id="pso">Sign out</button></div></div><button id="cb" aria-label="Open cart">Cart (<span id="cn">0</span>)</button></div></nav>
+<nav><div class="w"><a class="lg" href="#" aria-label="BOOLEEAN home"><img data-logo alt="BOOLEEAN"></a><a class="l" href="#shop">Nonsense</a><a class="l" href="#reviews">Regrets</a><a class="l" href="#faq">FAQ</a><a class="lb" id="lb" href="login.html">Login</a><div class="pm" id="pm" hidden><button type="button" class="pbtn" id="pbtn" aria-haspopup="true" aria-expanded="false" aria-controls="pmenu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 21c.8-4.4 4.2-6.6 8-6.6s7.2 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Profile</span></button><div class="pmenu" id="pmenu" role="menu" hidden><p class="pwho" id="pwho"></p><a role="menuitem" href="login.html#orders">Stuff I bought</a><a role="menuitem" id="ppl" href="login.html#pending" hidden>Pending payments <span class="pc" id="ppc">0</span></a><a role="menuitem" href="#faq">Help &amp; FAQ</a><button type="button" role="menuitem" id="pso">Sign out</button></div></div><button id="cb" aria-label="Open cart">Cart (<span id="cn">0</span>)</button></div></nav>
 
 <header class="hero"><div class="w"><div class="copy">
 <h1>Your money was doing nothing anyway.</h1>
@@ -206,7 +215,7 @@ footer .fg span:not(.fh){font-size:15px}
 
 <section id="reviews" class="rvs"><div class="w"><h2>Real reviews. Questionable life decisions.</h2>
 <p class="sub">Reviews from verified buyers will appear here after moderation. No reviews yet.</p>
-<div class="grid" id="rvl"></div>
+<p id="rvx" class="note" role="status" style="margin:0 0 14px" hidden></p><div class="grid" id="rvl"></div>
 <h3 style="margin:36px 0 10px;font-size:24px">Regret something? Say so.</h3>
 <form id="rf" class="rform" style="max-width:540px"><label for="rp">Which regret are you reviewing?</label><select id="rp"></select>
 <label for="rn">Name to show with your review</label><input id="rn" required maxlength="50" placeholder="First name or nickname. Not your full name.">
@@ -234,7 +243,7 @@ footer .fg span:not(.fh){font-size:15px}
 
 <dialog id="dlg"></dialog>
 <aside id="drawer" aria-label="Cart"><button class="x" id="cx" aria-label="Close cart">×</button><h3 style="font-size:28px">Your questionable cart</h3><div id="ci"></div><div id="ct"></div>
-<button class="btn b" id="co">CHECKOUT</button><p class="note" style="margin-top:10px;font-size:13px">By paying you agree to our <a href="terms.html">Terms</a>, <a href="refund-policy.html">Refund &amp; Cancellation Policy</a>, <a href="shipping-policy.html">Shipping Policy</a> and <a href="privacy-policy.html">Privacy Policy</a>, and to sharing the details needed with our payment partner.</p><p id="cm" class="note" hidden></p></aside>
+<button class="btn b" id="co" hidden>CHECKOUT</button><p id="cm" class="note" hidden></p><p class="cterms" id="cterms" hidden>By paying you agree to our <a href="terms.html">Terms</a>, <a href="refund-policy.html">Refund &amp; Cancellation Policy</a>, <a href="shipping-policy.html">Shipping Policy</a> and <a href="privacy-policy.html">Privacy Policy</a>, and to sharing the details needed with our payment partner.</p></aside>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.3/dist/umd/supabase.js"></script>
 <script>
@@ -311,7 +320,7 @@ const thumb=id=>IMG[id]?`<img src="img/${IMG[id]}-1.jpg?v=7" alt="" loading="laz
 function draw(){$("#cn").textContent=cart.length;const sub=cart.reduce((s,c)=>s+P.find(p=>p.id==c.id).pr,0),ship=cart.some(c=>c.id=="rock00")?CONFIG.SHIPPING:0;
 E("#ci",cart.length?cart.map((c,i)=>{const p=P.find(x=>x.id==c.id),lb=LB[p.id]||[],dt=(c.c||[]).map((v,j)=>v?`<small><b>${esc(lb[j]||"Note")}:</b> ${esc(v)}</small>`:"").join("");
 return `<div class="ci"><a class="cim" href="${purl(p.id)}" style="background:${BG[p.id]}" aria-label="View ${esc(p.n)}">${thumb(p.id)}</a><div class="cbd"><span class="tag ${p.t=="Digital"?"dg":""}">${p.t}</span><a class="cnm" href="${purl(p.id)}">${p.n}</a><p class="cds">${p.s}</p>${dt}<div class="crw"><b class="cpr">${rs(p.pr)}</b><button class="crm" aria-label="Remove ${esc(p.n)}" data-r="${i}">Remove ✕</button></div></div></div>`}).join(""):"<p>Empty. Your bank account is relieved, your rock is not.</p>");
-E("#ct",cart.length?`<p>Subtotal ${rs(sub)}<br>Shipping ${ship?rs(ship):"₹0 (digital only)"}<br><b>Total ${rs(sub+ship)}</b></p>`:"");$("#co").disabled=!cart.length}
+E("#ct",cart.length?`<p>Subtotal ${rs(sub)}<br>Shipping ${ship?rs(ship):"₹0 (digital only)"}<br><b>Total ${rs(sub+ship)}</b></p>`:"");$("#co").hidden=!cart.length;$("#cterms").hidden=!cart.length}
 $("#ci").onclick=e=>{const r=e.target.closest("[data-r]");if(r){cart.splice(+r.dataset.r,1);save();draw()}};
 $("#cb").onclick=()=>$("#drawer").classList.add("o");$("#cx").onclick=()=>$("#drawer").classList.remove("o");
 $("#co").onclick=()=>{if(!cart.length)return;save();let li=false;try{li=!!localStorage.getItem("sb-ttaqayskweukbkvxoqds-auth-token")}catch(e){}
@@ -322,11 +331,17 @@ draw();if(location.hash==="#cart")$("#drawer").classList.add("o");
 const demo=[];
 E("#rvl",demo.map(d=>`<figure class="rv"><span class="tag">Demo content</span><p style="margin-top:8px">★★★★★ “${d[0]}”</p></figure>`).join(""));
 async function sb(path,opt){return fetch(CONFIG.SUPABASE_URL+"/rest/v1/"+path,{...opt,headers:{apikey:CONFIG.SUPABASE_ANON_KEY,...(CONFIG.SUPABASE_ANON_KEY.startsWith("eyJ")?{Authorization:"Bearer "+CONFIG.SUPABASE_ANON_KEY}:{}),"Content-Type":"application/json",...(opt&&opt.headers)}})}
+let MINE={};
 async function loadReviews(){let pub=[],mine=[];
 try{if(CONFIG.SUPABASE_ANON_KEY){const r=await sb("public_reviews?order=created_at.desc&limit=12&select=rating,display_name,body,product_id,created_at,verified_purchase");const d=await r.json();if(Array.isArray(d))pub=d}}catch(e){}
-try{if(sbc){const{data}=await sbc.auth.getSession();const u=data.session&&data.session.user;if(u){const r=await sbc.from("reviews").select("rating,display_name,body,product_id,created_at,verified_purchase").eq("user_id",u.id).eq("status","pending").order("created_at",{ascending:false});if(!r.error)mine=r.data||[]}}}catch(e){}
-const card=v=>`<figure class="rv"><p>${"★".repeat(v.rating)} <small>${esc(P.find(p=>p.id==v.product_id)?.n||"")}</small></p><p>“${esc(v.body)}”</p><small>${esc(v.display_name)} · ${v.verified_purchase?"Verified purchase · ":""}${new Date(v.created_at).toLocaleDateString("en-IN")}</small></figure>`;
-if(pub.length||mine.length)E("#rvl",mine.map(card).join("")+pub.map(card).join(""))}
+/* my own reviews (waiting for approval OR already live) so I can edit or delete them */
+try{if(sbc){const{data}=await sbc.auth.getSession();const u=data.session&&data.session.user;if(u){const r=await sbc.from("reviews").select("rating,display_name,body,product_id,created_at,verified_purchase,status").eq("user_id",u.id).order("created_at",{ascending:false});if(!r.error)mine=(r.data||[]).filter(v=>!["rejected","hidden","removed","spam","deleted"].includes(String(v.status||"").toLowerCase()))}}}catch(e){}
+MINE={};mine.forEach(v=>{MINE[v.product_id]=v});
+const ts=v=>v.product_id+"|"+new Date(v.created_at).getTime(),seen=new Set(mine.map(ts));pub=pub.filter(v=>!seen.has(ts(v)));/* don't show my live review twice */
+const pn=v=>esc((P.find(p=>p.id==v.product_id)||{}).n||""),dd=v=>new Date(v.created_at).toLocaleDateString("en-IN");
+const card=v=>`<figure class="rv"><p>${"★".repeat(v.rating)} <small>${pn(v)}</small></p><p>“${esc(v.body)}”</p><small>${esc(v.display_name)} · ${v.verified_purchase?"Verified purchase · ":""}${dd(v)}</small></figure>`;
+const own=v=>`<figure class="rv" data-pid="${esc(v.product_id)}"><p>${"★".repeat(v.rating)} <small>${pn(v)}</small></p><p>“${esc(v.body)}”</p><small>${esc(v.display_name)} · ${dd(v)}</small><p class="rvact"><span class="tag">${String(v.status).toLowerCase()==="pending"?"Your review · waiting for approval":"Your review"}</span><button type="button" class="rvb" data-e="1">Edit</button><button type="button" class="rvb rvd" data-d="1">Delete</button></p><p class="rvm" role="status" hidden></p></figure>`;
+E("#rvl",mine.map(own).join("")+pub.map(card).join(""))}
 const sbc=window.supabase?supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY):null;
 loadReviews();
 /* ---- header: "Login" becomes "Profile" (with a menu) once someone is signed in ---- */
@@ -334,17 +349,47 @@ const lb=$("#lb"),pm=$("#pm"),pbtn=$("#pbtn"),pmenu=$("#pmenu");
 function menu(open){pmenu.hidden=!open;pbtn.setAttribute("aria-expanded",String(open))}
 try{if(localStorage.getItem("sb-ttaqayskweukbkvxoqds-auth-token")){lb.hidden=true;pm.hidden=false}}catch(e){}/* no flash while we confirm */
 async function syncHeader(){if(!sbc)return;let u=null;try{const{data}=await sbc.auth.getSession();u=data.session&&data.session.user}catch(e){}
- lb.hidden=!!u;pm.hidden=!u;if(!u){menu(false);return}
+ lb.hidden=!!u;pm.hidden=!u;if(!u){$("#ppl").hidden=true;menu(false);return}
  $("#pwho").textContent="Signed in as "+(u.email||"you");
  try{const r=await sbc.from("orders").select("id",{count:"exact",head:true}).eq("payment_status","pending").neq("fulfilment_status","cancelled");
-  const n=r.count||0;$("#ppc").textContent=n;$("#ppc").hidden=!n}catch(e){}}
-pbtn.onclick=e=>{e.stopPropagation();menu(pmenu.hidden)};
+  const n=r.count||0;$("#ppc").textContent=n;$("#ppl").hidden=!n}catch(e){$("#ppl").hidden=true}}
+pbtn.onclick=e=>{e.stopPropagation();const o=pmenu.hidden;menu(o);if(o)syncHeader()};
+addEventListener("pageshow",e=>{if(e.persisted)syncHeader()});
 document.addEventListener("click",e=>{if(!pm.contains(e.target))menu(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pmenu.hidden){menu(false);pbtn.focus()}});
 pmenu.addEventListener("click",e=>{if(e.target.closest("a"))menu(false)});
-$("#pso").onclick=async()=>{if(!confirm("Sign out of BOOLEEAN?"))return;try{await sbc.auth.signOut()}catch(e){}menu(false);syncHeader()};
+$("#pso").onclick=async()=>{if(!confirm("Sign out of BOOLEEAN?"))return;try{if(sbc)await sbc.auth.signOut()}catch(e){}try{localStorage.removeItem("sb-ttaqayskweukbkvxoqds-auth-token")}catch(e){}menu(false);if(sbc)syncHeader();else{lb.hidden=false;pm.hidden=true}};
 if(sbc){sbc.auth.onAuthStateChange(()=>{setTimeout(syncHeader,0)});syncHeader()}
 
+/* edit / delete my own review (works on the review cards above the form) */
+const rvSay=t=>{const m=$("#rvx");m.textContent=t;m.hidden=false;m.scrollIntoView({behavior:"smooth",block:"nearest"})};
+$("#rvl").addEventListener("click",async e=>{const fig=e.target.closest("figure[data-pid]");if(!fig)return;const pid=fig.dataset.pid,v=MINE[pid];if(!v)return;
+ const note=t=>{const m=fig.querySelector(".rvm");if(m){m.textContent=t;m.hidden=false}};
+ const user=async()=>{const{data}=await sbc.auth.getSession();return data.session&&data.session.user};
+ const expired=er=>er&&(er.code==="42501"||/jwt|expired|permission/i.test(er.message||""));
+ if(e.target.closest("[data-e]")){fig.dataset.rating=v.rating;
+  fig.innerHTML=`<div class="rve"><p><b>Edit your review</b> <small>${esc((P.find(p=>p.id==pid)||{}).n||"")}</small></p><label>Rating</label><div class="rst" role="group" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button type="button" data-rs="${n}" class="${n<=v.rating?"on":""}" aria-label="${n} star${n>1?"s":""}">★</button>`).join("")}</div><label>Name to show</label><input class="re-n" maxlength="50" value="${esc(v.display_name)}"><label>Your review</label><textarea class="re-t" maxlength="500" rows="4">${esc(v.body)}</textarea><p class="rvact"><button type="button" class="rvb" data-sv="1">Save changes</button><button type="button" class="rvb" data-cx="1">Cancel</button></p><p class="rvm" role="status" hidden></p></div>`;return}
+ const st=e.target.closest("[data-rs]");if(st){fig.dataset.rating=st.dataset.rs;fig.querySelectorAll("[data-rs]").forEach((b,i)=>b.classList.toggle("on",i<+st.dataset.rs));return}
+ if(e.target.closest("[data-cx]")){loadReviews();return}
+ if(e.target.closest("[data-sv]")){const btn=e.target.closest("[data-sv]"),rating=+fig.dataset.rating||v.rating,body=fig.querySelector(".re-t").value.trim(),name=fig.querySelector(".re-n").value.trim()||v.display_name;
+  if(body.length<10)return note("Tell us a bit more. Reviews need at least 10 characters.");if(body.length>500)return note("That’s a lot of regret. Please keep it under 500 characters.");
+  btn.disabled=true;btn.textContent="Saving…";
+  try{const u=await user();if(!u){note("Please log in again, then edit your review.");return}
+   const r=await sbc.from("reviews").update({rating,body,display_name:name}).eq("user_id",u.id).eq("product_id",pid).select("product_id");
+   if(r.error){console.error("review update",r.error);note(expired(r.error)?"Your login expired. Please log in again, then edit your review.":"That didn’t save. Please try again.");return}
+   if(!r.data||!r.data.length){note("We couldn’t save that change. Please try again, or email booleean.shop@gmail.com.");return}
+   await loadReviews();rvSay("Saved! Your updated review may be checked again before it shows publicly.")}
+  catch(x){console.error("review update",x);note("That didn’t save. Please try again.")}
+  finally{btn.disabled=false;btn.textContent="Save changes"}return}
+ if(e.target.closest("[data-d]")){if(!confirm("Delete your review? This can’t be undone."))return;
+  const btn=e.target.closest("[data-d]");btn.disabled=true;
+  try{const u=await user();if(!u){note("Please log in again, then delete your review.");btn.disabled=false;return}
+   const r=await sbc.from("reviews").delete().eq("user_id",u.id).eq("product_id",pid).select("product_id");
+   if(r.error){console.error("review delete",r.error);note(expired(r.error)?"Your login expired. Please log in again, then delete your review.":"That didn’t delete. Please try again.");btn.disabled=false;return}
+   if(!r.data||!r.data.length){note("We couldn’t delete that. Please try again, or email booleean.shop@gmail.com.");btn.disabled=false;return}
+   await loadReviews();rvSay("Your review was deleted.")}
+  catch(x){console.error("review delete",x);note("That didn’t delete. Please try again.");btn.disabled=false}}
+});
 $("#rf").onsubmit=async e=>{e.preventDefault();const m=$("#rm");m.hidden=true;const bad=t=>{m.textContent=t;m.hidden=false};
 if(!star){bad("Pick a star rating first. Even one star counts.");return}
 if(!sbc){bad("Reviews aren’t available right now. Please try again later.");return}
