@@ -148,6 +148,15 @@ nav .pmenu a:hover,nav .pmenu button:hover,nav .pmenu a:focus-visible,nav .pmenu
 .art.sl{position:relative;display:block}.art.sl .trk{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.art.sl .trk::-webkit-scrollbar{display:none}.art.sl .trk>img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;transform:none!important;transition:none;-webkit-user-drag:none;user-select:none}.art.sl .trk>.sld{flex:0 0 100%;height:100%;display:grid;place-items:center;scroll-snap-align:start;scroll-snap-stop:always}
 .dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:2;pointer-events:none}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.7);border:1.5px solid #0a0a0a}.dots i.on{background:#E6FF00}
 
+/* reviews: scroll sideways */
+#rvl{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:6px 10px 22px 4px;margin:0 -6px 0 -4px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--k) transparent}
+#rvl .rv{flex:0 0 min(340px,84%);margin:0;scroll-snap-align:start;transform:none;box-shadow:5px 5px 0 var(--k)}
+#rvl .rv:nth-child(3n+1){background:#fff}#rvl .rv:nth-child(3n+2){background:var(--y)}#rvl .rv:nth-child(3n){background:#9fe8ff}
+#rvl:focus-visible{outline:3px solid var(--b);outline-offset:2px;border-radius:12px}
+.rvnav{display:flex;gap:10px;margin:0 0 12px}.rvnav[hidden]{display:none}
+.rvnav button{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid var(--k);box-shadow:3px 3px 0 var(--k);font-size:22px;font-weight:700;line-height:1;cursor:pointer;padding:0}
+.rvnav button:hover:not(:disabled){background:var(--y)}.rvnav button:disabled{opacity:.35;cursor:default}
+@media(prefers-reduced-motion:reduce){#rvl{scroll-behavior:auto}}
 /* footer: short and tidy */
 footer{padding:30px 0 20px}
 footer .fname{display:block;font-family:'Bricolage Grotesque','Arial Black',sans-serif;font-weight:800;font-size:clamp(30px,5vw,42px);letter-spacing:-.03em;line-height:1;color:var(--y)}
@@ -215,7 +224,7 @@ footer .fg span:not(.fh){font-size:15px}
 
 <section id="reviews" class="rvs"><div class="w"><h2>Real reviews. Questionable life decisions.</h2>
 <p class="sub">Reviews from verified buyers will appear here after moderation. No reviews yet.</p>
-<p id="rvx" class="note" role="status" style="margin:0 0 14px" hidden></p><div class="grid" id="rvl"></div>
+<p id="rvx" class="note" role="status" style="margin:0 0 14px" hidden></p><div class="rvnav" id="rvnav" hidden><button type="button" id="rvp" aria-label="Previous reviews">←</button><button type="button" id="rvn" aria-label="Next reviews">→</button></div><div class="grid" id="rvl" tabindex="0" role="region" aria-label="Customer reviews. Scroll sideways to read more."></div>
 <h3 style="margin:36px 0 10px;font-size:24px">Regret something? Say so.</h3>
 <form id="rf" class="rform" style="max-width:540px"><label for="rp">Which regret are you reviewing?</label><select id="rp"></select>
 <label for="rn">Name to show with your review</label><input id="rn" required maxlength="50" placeholder="First name or nickname. Not your full name.">
@@ -341,7 +350,7 @@ const ts=v=>v.product_id+"|"+new Date(v.created_at).getTime(),seen=new Set(mine.
 const pn=v=>esc((P.find(p=>p.id==v.product_id)||{}).n||""),dd=v=>new Date(v.created_at).toLocaleDateString("en-IN");
 const card=v=>`<figure class="rv"><p>${"★".repeat(v.rating)} <small>${pn(v)}</small></p><p>“${esc(v.body)}”</p><small>${esc(v.display_name)} · ${v.verified_purchase?"Verified purchase · ":""}${dd(v)}</small></figure>`;
 const own=v=>`<figure class="rv" data-pid="${esc(v.product_id)}"><p>${"★".repeat(v.rating)} <small>${pn(v)}</small></p><p>“${esc(v.body)}”</p><small>${esc(v.display_name)} · ${dd(v)}</small><p class="rvact"><span class="tag">${String(v.status).toLowerCase()==="pending"?"Your review · waiting for approval":"Your review"}</span><button type="button" class="rvb" data-e="1">Edit</button><button type="button" class="rvb rvd" data-d="1">Delete</button></p><p class="rvm" role="status" hidden></p></figure>`;
-E("#rvl",mine.map(own).join("")+pub.map(card).join(""))}
+E("#rvl",mine.map(own).join("")+pub.map(card).join(""));const rs=$("#reviews .sub");if(rs)rs.textContent=(mine.length||pub.length)?"Reviews from verified buyers appear here after moderation. Swipe sideways, or use the arrows, to read more.":"Reviews from verified buyers will appear here after moderation. No reviews yet."}
 const sbc=window.supabase?supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY):null;
 loadReviews();
 /* ---- header: "Login" becomes "Profile" (with a menu) once someone is signed in ---- */
@@ -363,6 +372,14 @@ if(sbc){sbc.auth.onAuthStateChange(()=>{setTimeout(syncHeader,0)});syncHeader()}
 
 /* edit / delete my own review (works on the review cards above the form) */
 const rvSay=t=>{const m=$("#rvx");m.textContent=t;m.hidden=false;m.scrollIntoView({behavior:"smooth",block:"nearest"})};
+
+/* reviews: sideways arrows */
+(()=>{const l=$("#rvl"),nv=$("#rvnav"),pv=$("#rvp"),nx=$("#rvn");if(!l||!nv)return;
+ const step=()=>{const c=l.querySelector(".rv");return c?c.getBoundingClientRect().width+18:300};
+ const sync=()=>{const more=l.scrollWidth>l.clientWidth+6;nv.hidden=!more;pv.disabled=l.scrollLeft<=4;nx.disabled=l.scrollLeft+l.clientWidth>=l.scrollWidth-4};
+ pv.onclick=()=>l.scrollBy({left:-step(),behavior:"smooth"});nx.onclick=()=>l.scrollBy({left:step(),behavior:"smooth"});
+ l.addEventListener("scroll",sync,{passive:true});addEventListener("resize",sync);
+ new MutationObserver(()=>{l.scrollLeft=0;sync()}).observe(l,{childList:true});sync()})();
 $("#rvl").addEventListener("click",async e=>{const fig=e.target.closest("figure[data-pid]");if(!fig)return;const pid=fig.dataset.pid,v=MINE[pid];if(!v)return;
  const note=t=>{const m=fig.querySelector(".rvm");if(m){m.textContent=t;m.hidden=false}};
  const user=async()=>{const{data}=await sbc.auth.getSession();return data.session&&data.session.user};
@@ -398,7 +415,7 @@ try{const {data}=await sbc.auth.getSession();const u=data.session&&data.session.
 if(!u){m.innerHTML='Please <a href="login.html">log in</a> first so we can check your purchase. Then come back and send your regrets.';m.hidden=false;return}
 const r=await sbc.from("reviews").insert({product_id:$("#rp").value,user_id:u.id,display_name:$("#rn").value.trim(),rating:star,body:$("#rt").value.trim()});
 if(r.error){console.error("review insert",r.error);bad(r.error.code==="23505"?"You’ve already reviewed this one. One regret per product.":(r.error.code==="42501"||/jwt|expired|permission/i.test(r.error.message||""))?"Your login expired. Please log in again, then send your regrets.":"That didn’t save. Please try again.");return}
-e.target.reset();star=0;paint(0);m.textContent="Thank you! Your regret was received. It will appear here once we’ve had a look.";m.hidden=false;await loadReviews();$("#rvl").scrollIntoView({behavior:"smooth",block:"center"})}catch(x){console.error("review",x);bad("That didn’t save. Please try again.")}};
+e.target.reset();star=0;paint(0);m.textContent="Thank you! Your regret was received. It will appear here once we’ve had a look.";m.hidden=false;await loadReviews();$("#rvl").scrollLeft=0;$("#rvl").scrollIntoView({behavior:"smooth",block:"center"})}catch(x){console.error("review",x);bad("That didn’t save. Please try again.")}};
 let star=0;const st=$("#st");st.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-s="${n}" aria-label="${n} star${n>1?"s":""}">★</button>`).join("");
 const paint=n=>st.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i<n));
 st.onclick=e=>{const b=e.target.closest("[data-s]");if(b){star=+b.dataset.s;paint(star)}};st.onmouseover=e=>{const b=e.target.closest("[data-s]");if(b)paint(+b.dataset.s)};st.onmouseleave=()=>paint(star);
