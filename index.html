@@ -350,7 +350,7 @@ const ts=v=>v.product_id+"|"+new Date(v.created_at).getTime(),seen=new Set(mine.
 const pn=v=>esc((P.find(p=>p.id==v.product_id)||{}).n||""),dd=v=>new Date(v.created_at).toLocaleDateString("en-IN");
 const card=v=>`<figure class="rv"><p>${"★".repeat(v.rating)} <small>${pn(v)}</small></p><p>“${esc(v.body)}”</p><small>${esc(v.display_name)} · ${v.verified_purchase?"Verified purchase · ":""}${dd(v)}</small></figure>`;
 const own=v=>`<figure class="rv" data-pid="${esc(v.product_id)}"><p>${"★".repeat(v.rating)} <small>${pn(v)}</small></p><p>“${esc(v.body)}”</p><small>${esc(v.display_name)} · ${dd(v)}</small><p class="rvact"><span class="tag">${String(v.status).toLowerCase()==="pending"?"Your review · waiting for approval":"Your review"}</span><button type="button" class="rvb" data-e="1">Edit</button><button type="button" class="rvb rvd" data-d="1">Delete</button></p><p class="rvm" role="status" hidden></p></figure>`;
-E("#rvl",mine.map(own).join("")+pub.map(card).join(""));const rs=$("#reviews .sub");if(rs)rs.textContent=(mine.length||pub.length)?"Reviews from verified buyers appear here after moderation. Swipe sideways, or use the arrows, to read more.":"Reviews from verified buyers will appear here after moderation. No reviews yet."}
+E("#rvl",mine.map(own).join("")+pub.map(card).join(""));const rs=$("#reviews .sub");if(rs)rs.textContent=(mine.length||pub.length)?"Reviews from verified buyers appear here. Swipe sideways, or use the arrows, to read more.":"Reviews from verified buyers will appear here. No reviews yet."}
 const sbc=window.supabase?supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY):null;
 loadReviews();
 /* ---- header: "Login" becomes "Profile" (with a menu) once someone is signed in ---- */
