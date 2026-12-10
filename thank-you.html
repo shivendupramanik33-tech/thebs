@@ -83,7 +83,7 @@ function render(o,dsent,expired){window.OID=o.id;const paid=o.payment_status==="
  const act=paid?"":(o.payment_status==="failed"&&o.fulfilment_status!=="cancelled")?`<p><button class="btn" id="pa" data-act="again">PAY AGAIN</button></p><p id="pm" class="note" role="status" hidden></p>`:o.payment_status==="pending"?`<p><button class="btn w2" data-act="refresh">REFRESH</button></p>`:"";
  $("#out").innerHTML=act+sum+d+p;
  const phyDone=!phy.length||["delivered","completed"].includes(f)||ds==="delivered";return paid&&phyDone&&(!dig.length||dsent)}
-const FN=CONFIG.SUPABASE_URL+"/functions/v1/reconcile",ID=((/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.exec(ref||""))||[])[0];
+const FN=CONFIG.SUPABASE_URL+"/functions/v1/reconcile?forceFunctionRegion=eu-central-1",ID=((/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.exec(ref||""))||[])[0];
 let tries=0,t0=Date.now(),timer=null,busy=false,shown=false;
 async function call(body){const{data}=await sb.auth.getSession();const t=data.session&&data.session.access_token;const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+t,apikey:CONFIG.SUPABASE_ANON_KEY},body:JSON.stringify(body)});return{ok:r.ok,d:await r.json().catch(()=>({}))}}
 function getOrder(){let q=sb.from("orders").select("*,order_items(*),order_addresses(*),shipments(*)");q=ID?q.eq("id",ID):q.order("created_at",{ascending:false}).limit(1);return q.maybeSingle()}

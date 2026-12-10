@@ -136,7 +136,7 @@ async function loadOrders(){if(!sb)return;try{const r=await sb.from("orders").se
  catch(e){$("#ol").innerHTML='<div class="empty">Couldn’t load your orders right now. Try refreshing the page.</div>'}}
 /* ---------- continue / cancel a pending order ---------- */
 async function api(fn,body){const {data}=await sb.auth.getSession(),tk=data.session&&data.session.access_token;if(!tk)throw new Error("Please log in again.");
- const r=await fetch(CONFIG.SUPABASE_URL+"/functions/v1/"+fn,{method:"POST",headers:{"Content-Type":"application/json",apikey:CONFIG.SUPABASE_ANON_KEY,Authorization:"Bearer "+tk},body:JSON.stringify(body)});
+ const r=await fetch(CONFIG.SUPABASE_URL+"/functions/v1/"+fn+"?forceFunctionRegion=eu-central-1",{method:"POST",headers:{"Content-Type":"application/json",apikey:CONFIG.SUPABASE_ANON_KEY,Authorization:"Bearer "+tk},body:JSON.stringify(body)});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Something went wrong. Please try again.");return j}
 $("#ol").addEventListener("click",async e=>{const b=e.target.closest("[data-pay],[data-cancel]");if(!b||b.disabled||!sb)return;
  const id=b.dataset.pay||b.dataset.cancel,card=b.closest(".ord"),note=card.querySelector(".pnote"),btns=card.querySelectorAll("[data-pay],[data-cancel]"),say=t=>{note.hidden=false;note.textContent=t};
