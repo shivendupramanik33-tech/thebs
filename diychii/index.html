@@ -36,7 +36,7 @@ const pill=t=>`<span class="pill ${esc(t)}">${esc(t)}</span>`,q=async p=>{const{
 const rz=id=>id?`<a href="https://dashboard.razorpay.com/app/payments/${encodeURIComponent(id)}" target="_blank" rel="noopener">${esc(id)}</a>`:"–";
 const pers=i=>{const a=i.personalisation||[];if(!a.length)return"–";const L={avg06:["Name","Average at"],cbr05:["Name","Age"],rpp03:["Rock name"],otc01:["Name"],rc04:["Recipient","Achievement"],gct02:["Group chat"]}[i.product_id]||[];return a.map((v,k)=>(L[k]?L[k]+": ":"")+(v===""?"–":esc(v))).join(" · ")};
 document.addEventListener("click",async e=>{const b=e.target.closest("#rck");if(!b||!window.CUR)return;const m=$("#rcm");b.disabled=true;m.textContent=" Asking Razorpay…";
- try{const{data}=await sb.auth.getSession();const r=await fetch(C.URL+"/functions/v1/reconcile",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+data.session.access_token,apikey:C.KEY},body:JSON.stringify({action:"order",order_id:window.CUR})});const d=await r.json().catch(()=>({}));
+ try{const{data}=await sb.auth.getSession();const r=await fetch(C.URL+"/functions/v1/reconcile?forceFunctionRegion=eu-central-1",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+data.session.access_token,apikey:C.KEY},body:JSON.stringify({action:"order",order_id:window.CUR})});const d=await r.json().catch(()=>({}));
  if(!r.ok){m.textContent=" "+(d.error||"Check failed");b.disabled=false;return}m.textContent=" Razorpay says: "+d.status+((d.notes||[]).length?" ("+d.notes.join("; ")+")":"");setTimeout(()=>order(window.CUR),1500)}catch(x){m.textContent=" Couldn’t reach the server";b.disabled=false}});
 let me=null;const show=w=>["login","denied","app"].forEach(x=>$("#"+x).hidden=x!==w);
 const note=t=>{show("login");$("#lm").hidden=false;$("#lm").textContent=t};
@@ -53,8 +53,9 @@ $("#so1").onclick=async()=>{await sb.auth.signOut();location.hash="";boot()};sb.
 const msg=(t,ok)=>{const m=$("#fm");if(m){m.className=ok?"ok":"err";m.textContent=t;m.hidden=false}};
 const act=async(f,again)=>{try{await f();if(again)await again()}catch(e){msg(e.message||String(e))}};
 /* email actions run on the server (Supabase function "notify"); this page never holds the email API key */
-const fn=async b=>{const{data}=await sb.auth.getSession();const r=await fetch(C.URL+"/functions/v1/notify",{method:"POST",headers:{"Content-Type":"application/json",apikey:C.KEY,Authorization:"Bearer "+data.session.access_token},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok||j.status==="failed")throw new Error(j.error||"Email failed ("+r.status+")");return j};
-const sent=r=>r.status==="already_sent"?"That email was already sent.":"Email sent.";
+const fn=async b=>{const{data}=await sb.auth.getSession();const r=await fetch(C.URL+"/functions/v1/notify?forceFunctionRegion=eu-central-1",{method:"POST",headers:{"Content-Type":"application/json",apikey:C.KEY,Authorization:"Bearer "+data.session.access_token},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(r.status>=500&&!j.error)throw new Error("The server took too long to answer ("+r.status+"). The email may already have gone out. Check the list below before clicking again.");if(!r.ok||j.status==="failed")throw new Error(j.error||"Email failed ("+r.status+")");return j};
+const sent=r=>r.status==="already_sent"?"That email was already sent. Nothing new was sent.":r.status==="in_progress"?"That email is already being sent. Give it a few seconds, then check the list below.":"Email sent.";
+const UP={}; /* files already uploaded in this session, so clicking twice never uploads (or sends) twice */
 
 /* ---------- tables ---------- */
 const typ=o=>o.requires_shipping&&o.has_digital?"mixed":o.requires_shipping?"physical":"digital";
@@ -95,10 +96,16 @@ ${o.has_digital?`<div class="box"><h3>Digital delivery</h3>${(o.digital_deliveri
  const again=()=>order(id);
  $("#fs").onchange=e=>act(()=>q(sb.from("orders").update({fulfilment_status:e.target.value}).eq("id",id)),again);
  document.querySelectorAll("[data-c]").forEach(b=>b.onchange=()=>act(()=>q(sb.from("order_checklist_items").update({checked:b.checked}).eq("id",b.dataset.c)),again));
- if($("#ds"))$("#ds").onclick=()=>act(async()=>{const f=$("#df").files[0];if(!f)throw new Error("Choose a file first");const path=`${o.order_number}/${Date.now()}-${f.name.replace(/[^\w.\-]+/g,"_")}`;const up=await sb.storage.from("digital-products").upload(path,f);if(up.error)throw up.error;const r=await fn({action:"digital_send",order_id:id,file_path:path,message:$("#dm").value.trim()});await again();msg(sent(r),1)});
- document.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>act(async()=>{const r=await fn({action:"digital_resend",delivery_id:b.dataset.rs});await again();msg(sent(r),1)}));
- if($("#se1"))$("#se1").onclick=()=>act(async()=>{const r=await fn({action:"shipping",order_id:id});await again();msg(sent(r),1)});
- if($("#se2"))$("#se2").onclick=()=>act(async()=>{const r=await fn({action:"delivered",order_id:id});await again();msg(sent(r),1)});
+/* one click = one send: the button locks straight away and shows what it is doing */
+ const lock=async(b,label,f)=>{if(b.dataset.busy)return;b.dataset.busy="1";b.disabled=true;const old=b.innerHTML;b.textContent=label;
+  try{await f()}catch(e){try{await again()}catch(_){}msg(e.message||String(e))}finally{if(b.isConnected){b.disabled=false;b.innerHTML=old;delete b.dataset.busy}}};
+ if($("#ds"))$("#ds").onclick=function(){const b=this;return lock(b,"Uploading file…",async()=>{const f=$("#df").files[0];if(!f)throw new Error("Choose a file first");
+  const key=id+"|"+f.name+"|"+f.size+"|"+f.lastModified;let path=UP[key];
+  if(!path){path=`${o.order_number}/${Date.now()}-${f.name.replace(/[^\w.\-]+/g,"_")}`;const up=await sb.storage.from("digital-products").upload(path,f);if(up.error)throw up.error;UP[key]=path}
+  b.textContent="Sending email…";const r=await fn({action:"digital_send",order_id:id,file_path:path,message:$("#dm").value.trim()});await again();msg(sent(r),1)})};
+ document.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{if(!confirm("Send this download email to the customer again?"))return;return lock(b,"Sending…",async()=>{const r=await fn({action:"digital_resend",delivery_id:b.dataset.rs});await again();msg(sent(r),1)})});
+ if($("#se1"))$("#se1").onclick=function(){const b=this;return lock(b,"Sending…",async()=>{const r=await fn({action:"shipping",order_id:id});await again();msg(sent(r),1)})};
+ if($("#se2"))$("#se2").onclick=function(){const b=this;return lock(b,"Sending…",async()=>{const r=await fn({action:"delivered",order_id:id});await again();msg(sent(r),1)})};
  $("#na").onclick=()=>{const t=$("#nt").value.trim();if(t)act(()=>q(sb.from("order_notes").insert({order_id:id,note:t,created_by:me.id})),again)};
  if($("#sv"))$("#sv").onclick=()=>{const g=n=>$("#"+n).value.trim()||null;act(()=>q(sb.from("shipments").upsert({order_id:id,courier_name:g("sc"),shipment_ref:g("ss"),awb_number:g("sa"),tracking_url:g("su"),shipped_at:g("sd")?new Date(g("sd")).toISOString():null,estimated_delivery:g("se"),delivery_status:$("#sx").value},{onConflict:"order_id"})),async()=>{await again();msg("Saved.",1)})}}
 
