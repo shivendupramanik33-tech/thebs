@@ -199,6 +199,7 @@ footer .fg span:not(.fh){font-size:15px}
  .disc{width:420px;bottom:0}
 }
 @media(prefers-reduced-motion:reduce){.bubble.pop,.fb{animation:none}}
+.tag.po{background:var(--y)}
 </style></head><body>
 <div id="load" role="status"><div><img data-logo alt="BOOLEEAN" style="width:min(320px,70vw)"><p id="lt">Convincing the rock to show up…</p></div></div>
 <nav><div class="w"><a class="lg" href="#" aria-label="BOOLEEAN home"><img data-logo alt="BOOLEEAN"></a><a class="l" href="#shop">Nonsense</a><a class="l" href="#reviews">Regrets</a><a class="l" href="#faq">FAQ</a><a class="lb" id="lb" href="login.html">Login</a><div class="pm" id="pm" hidden><button type="button" class="pbtn" id="pbtn" aria-haspopup="true" aria-expanded="false" aria-controls="pmenu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 21c.8-4.4 4.2-6.6 8-6.6s7.2 2.2 8 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Profile</span></button><div class="pmenu" id="pmenu" role="menu" hidden><p class="pwho" id="pwho"></p><a role="menuitem" href="login.html#orders">Stuff I bought</a><a role="menuitem" id="ppl" href="login.html#pending" hidden>Pending payments <span class="pc" id="ppc">0</span></a><a role="menuitem" href="#faq">Help &amp; FAQ</a><button type="button" role="menuitem" id="pso">Sign out</button></div></div><button id="cb" aria-label="Open cart">Cart (<span id="cn">0</span>)</button></div></nav>
@@ -216,7 +217,7 @@ footer .fg span:not(.fh){font-size:15px}
 
 <main id="main">
 <section id="shop"><div class="w"><h2>The flea market of bad ideas</h2><p id="retired" class="note" role="status" hidden>That one has retired.</p>
-<p class="sub" id="sh">One rock (coming soon). Five digital things. Every price is real, every claim is mostly true.</p>
+<p class="sub" id="sh">One rock (pre-order). Five digital things. Every price is real, every claim is mostly true.</p>
 <div class="grid" id="grid"></div></div></section>
 
 <section class="dark" id="why"><div class="w"><h2>Why BOOLEEAN exists</h2>
@@ -259,7 +260,7 @@ footer .fg span:not(.fh){font-size:15px}
 /* ===== CONFIG: fill these in. The anon key is public by design; NEVER put a service-role or payment secret key here. ===== */
 const CONFIG={SUPABASE_URL:"https://ttaqayskweukbkvxoqds.supabase.co",SUPABASE_ANON_KEY:"sb_publishable_UEfCsepDNdjpgx5TDd-9ew_soricS9Y",CHECKOUT_URL:"https://ttaqayskweukbkvxoqds.supabase.co/functions/v1/checkout?forceFunctionRegion=eu-central-1" /* your server endpoint that re-prices the cart and creates the payment order */,SHIPPING:39};
 const P=[
-{id:"rock00",cs:1,n:"Emotional Support Rock",t:"Physical",pr:169,d:"Doesn’t judge you. Doesn’t interrupt you. Doesn’t leave you on read. Doesn’t pay rent either.",s:"Doesn’t judge you. Doesn’t leave you on read. Doesn’t pay rent either.",inc:["One (1) rock","Zero qualifications"],dl:"Shipped to your address in 5–7 days. ₹39 shipping is added at checkout.",cta:"ADOPT YOUR ROCK"},
+{id:"rock00",po:1,n:"Emotional Support Rock",t:"Physical",pr:169,d:"Doesn’t judge you. Doesn’t interrupt you. Doesn’t leave you on read. Doesn’t pay rent either.",s:"Doesn’t judge you. Doesn’t leave you on read. Doesn’t pay rent either.",inc:["One (1) rock","Zero qualifications"],dl:"Shipped to your address in 5–7 days. ₹39 shipping is added at checkout.",cta:"ADOPT YOUR ROCK"},
 {id:"otc01",n:"Certified Overthinker Pack",t:"Digital",pr:69,d:"Printable certificates, awards and badges for friends who replay a 2019 conversation at 3 AM.",s:"Printable certificates and badges for friends who replay a 2019 conversation at 3 AM.",note:"Just for fun: these are joke certificates, not official documents.",inc:["Printable certificates","Awards and badges (PDF)"],dl:"Emailed as a download within 24 hours of payment being confirmed.",cta:"CERTIFY MY NONSENSE",f:"Who’s this overthinker, btw?",ph:"Their name, as it should appear on the certificate"},
 {id:"cbr05",n:"Certificate of Consecutive Breathing",t:"Digital",pr:69,d:"A personalised certificate for the person who has been breathing, without a single day off, for N years straight. A birthday gift that says: well done, please continue.",s:"For the person who has been breathing, without a single day off, for years. Well done. Please continue.",note:"Just for fun: a joke certificate, not an official document.",inc:["Personalised certificate (PDF)"],dl:"Made from your details, then emailed within 24 hours of payment being confirmed.",cta:"CERTIFY THE BREATH-ER",fs:[{l:"Name on the certificate",ph:"Who has been breathing so well?",max:60,req:1,e:"Please enter the name for the certificate."},{l:"Age (years of breathing)",ph:"e.g. 30",max:3,num:1,req:1,e:"Please enter an age: a whole number from 1 to 120."}]},
 {id:"avg06",n:"Certificate of Being Adequately Average",t:"Digital",pr:69,d:"A personalised certificate for the person who is proudly, reliably, perfectly average. Not too good. Not too bad. Sits right on the 50th percentile and has no plans to move.",s:"Not the best. Not the worst. Statistically, exactly in the middle. Now officially certified.",note:"Just for fun: a joke certificate, not an official document.",inc:["Personalised certificate (PDF)"],dl:"Made from your details, then emailed within 24 hours of payment being confirmed.",cta:"CONFIRM I’M AVERAGE",fs:[{l:"Name on the certificate",ph:"",max:60,req:1,e:"Please enter the name for the certificate."},{l:"Particularly average at (optional)",ph:"cooking, cricket, adulting…",max:60}]},
@@ -309,7 +310,7 @@ function mkSlides(a,src,k,idx){const nm=(P.find(x=>x.id===k)||{}).n||"",n=src.le
 function probe(){SLT.forEach(t=>{clearTimeout(t);clearInterval(t)});SLT=[];SYNC=[];let idx=0;
  Object.keys(IMG).forEach(k=>{const arts=[...document.querySelectorAll('[data-pid="'+k+'"]')];if(!arts.length)return;const my=idx++;
   Promise.all([1,2,3].map(n=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.src);im.onerror=()=>r(null);im.src="img/"+IMG[k]+"-"+n+".jpg?v=7"}))).then(l=>{const src=l.filter(Boolean);if(src.length)arts.forEach(a=>mkSlides(a,src,k,my))})})}
-function renderGrid(){E("#grid",P.filter(p=>!p.addon&&!p.off).map(p=>{const cs=!!p.cs;return `<a class="card${cs?" soon":""}" href="${purl(p.id)}"><div class="art" data-pid="${p.id}" style="background:${BG[p.id]}">${pic(p.id)}</div><div class="tags"><span class="tag ${p.t=="Digital"?"dg":""}">${p.t}</span>${cs?'<span class="tag cs">Coming soon</span>':""}</div><h3>${p.n}</h3><p>${p.s}</p><div class="p"><span class="pr">${rs(p.pr)}</span>${cs?'<span class="btn off" aria-disabled="true">COMING SOON</span>':`<span class="btn">${p.cta}</span>`}</div></a>`}).join(""));probe()}
+function renderGrid(){E("#grid",P.filter(p=>!p.addon&&!p.off).map(p=>{const cs=!!p.cs;return `<a class="card${cs?" soon":""}" href="${purl(p.id)}"><div class="art" data-pid="${p.id}" style="background:${BG[p.id]}">${pic(p.id)}</div><div class="tags"><span class="tag ${p.t=="Digital"?"dg":""}">${p.t}</span>${cs?'<span class="tag cs">Coming soon</span>':p.po?'<span class="tag po">Pre-order</span>':""}</div><h3>${p.n}</h3><p>${p.s}</p><div class="p"><span class="pr">${rs(p.pr)}</span>${cs?'<span class="btn off" aria-disabled="true">COMING SOON</span>':`<span class="btn">${p.po?"PRE-ORDER":p.cta}</span>`}</div></a>`}).join(""));probe()}
 renderGrid();
 E("#rp",P.map(p=>`<option value="${p.id}">${p.n}</option>`).join(""));
 const dlg=$("#dlg");
@@ -422,13 +423,14 @@ st.onclick=e=>{const b=e.target.closest("[data-s]");if(b){star=+b.dataset.s;pain
 
 /* ---- live flags from the products table: the ONE switch for the rock is products.coming_soon (rock00) ---- */
 async function applyLive(){let changed=false;try{const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);
-const r=await fetch(CONFIG.SUPABASE_URL+"/rest/v1/products?select=id,price_paise,coming_soon,is_active",{headers:{apikey:CONFIG.SUPABASE_ANON_KEY},signal:c.signal});clearTimeout(t);
+const r=await fetch(CONFIG.SUPABASE_URL+"/rest/v1/products?select=id,price_paise,coming_soon,preorder,is_active",{headers:{apikey:CONFIG.SUPABASE_ANON_KEY},signal:c.signal});clearTimeout(t);
 if(!r.ok)return false;const d=await r.json();if(!Array.isArray(d))return false;
-d.forEach(x=>{const p=P.find(q=>q.id===x.id);if(!p)return;const cs=!!x.coming_soon,off=x.is_active===false,pr=Number.isInteger(x.price_paise)&&x.price_paise>0?x.price_paise/100:p.pr;
-if(!!p.cs!==cs||!!p.off!==off||p.pr!==pr)changed=true;p.cs=cs;p.off=off;p.pr=pr});}catch(e){return false}return changed}
-const rockSoon=()=>!!(P.find(x=>x.id==="rock00")||{}).cs;
+d.forEach(x=>{const p=P.find(q=>q.id===x.id);if(!p)return;const po=!!x.coming_soon&&!!x.preorder,cs=!!x.coming_soon&&!x.preorder,off=x.is_active===false,pr=Number.isInteger(x.price_paise)&&x.price_paise>0?x.price_paise/100:p.pr;
+if(!!p.cs!==cs||!!p.po!==po||!!p.off!==off||p.pr!==pr)changed=true;p.cs=cs;p.po=po;p.off=off;p.pr=pr});}catch(e){return false}return changed}
+const PREORDER_DL="Pre-order: we ship once the first batch is ready and email you the dispatch date. After that it reaches you in 5–7 days. ₹39 shipping is added at checkout.",PREORDER_NOTE="The Emotional Support Rock is a pre-order. We ship it once the first batch is ready and email you the dispatch date. Anything digital in the same order is still delivered as usual.";
+const rockSoon=()=>!!(P.find(x=>x.id==="rock00")||{}).cs,rockPre=()=>!!(P.find(x=>x.id==="rock00")||{}).po;
 
-function syncSoon(){E("#sh",(rockSoon()?"One rock (coming soon).":"One physical rock.")+" Five digital things. Every price is real, every claim is mostly true.");
+function syncSoon(){E("#sh",(rockSoon()?"One rock (coming soon).":rockPre()?"One rock (pre-order).":"One physical rock.")+" Five digital things. Every price is real, every claim is mostly true.");
 const rm=cart.filter(c=>{const p=P.find(x=>x.id===c.id);return p&&(p.cs||p.off)});
 if(rm.length){cart=cart.filter(c=>!rm.includes(c));save();const m=$("#cm");m.textContent="The Emotional Support Rock is coming soon, so we took it out of your cart.";m.hidden=false}
 renderGrid();draw()}
